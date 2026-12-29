@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<!-- A birthday surprise sequence. Words, questions, photos and the password live in content.js. -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="A little sequence of birthday surprises, opened one at a time.">
+  <title>Something's waiting for you</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body data-page="0">
+
+  <!-- Tiny decorative accents: small heart and rose doodles, used sparingly. -->
+  <svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+    <symbol id="icon-heart" viewBox="0 0 24 24">
+      <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"></path>
+    </symbol>
+    <symbol id="icon-rose" viewBox="0 0 24 24">
+      <path d="M12 2.6c1.8 0 4.9 2 4.9 5.1 0 .6-.1 1.1-.3 1.6.9.6 1.4 1.6 1.4 3 0 3.1-2.7 6.1-6 6.1S6 15.4 6 12.3c0-1.4.5-2.4 1.4-3-.2-.5-.3-1-.3-1.6 0-3.1 3.1-5.1 4.9-5.1z"></path>
+      <path d="M12 6.2c1.2 0 2.4 1 2.4 2.3 0 1.2-1 2.2-2.4 2.8-1.4-.6-2.4-1.6-2.4-2.8 0-1.3 1.2-2.3 2.4-2.3z" fill="#fff" fill-opacity=".55"></path>
+    </symbol>
+  </svg>
+
+  <main id="app">
+
+    <!-- ===================== Page 0: login ===================== -->
+    <section id="page-0" class="page page-login" aria-labelledby="login-heading">
+      <div class="postcard login-card" id="login-card">
+        <div class="washi washi-login" aria-hidden="true"></div>
+        <div class="stamp stamp-login" aria-hidden="true">
+          <svg class="accent-icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+          <span id="login-stamp-text">Special post</span>
+        </div>
+        <svg class="accent-icon accent-rose-login" aria-hidden="true"><use href="#icon-rose"></use></svg>
+
+        <p class="eyebrow" id="login-eyebrow">A birthday surprise</p>
+        <h1 id="login-heading" tabindex="-1">Something's waiting for you</h1>
+        <p class="intro" id="login-intro">A little sequence of surprises, made to be opened one at a time. Start with your name, then the date you know well.</p>
+
+        <form id="login-form" novalidate>
+          <div class="field">
+            <label id="name-label" for="name-input">Your name</label>
+            <input id="name-input" name="name" type="text" autocomplete="name" placeholder="Your name">
+          </div>
+
+          <div class="field">
+            <label id="password-label" for="password-input">A date you know well</label>
+            <div class="password-row">
+              <input id="password-input" name="password" type="password" autocomplete="current-password" placeholder="A date you know well" aria-describedby="password-hint login-error">
+              <button id="password-toggle" class="btn btn-ghost password-toggle" type="button" aria-pressed="false" aria-label="Show password">Show</button>
+            </div>
+            <p class="hint" id="password-hint">Format: DDMMYYYY</p>
+          </div>
+
+          <p id="login-error" class="error-message" role="alert" hidden></p>
+
+          <button id="login-button" class="btn btn-primary btn-block" type="submit">Open your surprise</button>
+        </form>
+      </div>
+      <p class="page-footer-note">Made to be opened one surprise at a time.</p>
+    </section>
+
+    <!-- ===================== Page 1: jigsaw puzzle ===================== -->
+    <section id="page-1" class="page page-puzzle" aria-labelledby="puzzle-heading" hidden>
+      <div class="step-nav" data-step-nav aria-label="Surprises"></div>
+
+      <header class="page-head puzzle-head">
+        <p class="eyebrow" id="puzzle-eyebrow">Surprise one</p>
+        <h2 id="puzzle-heading" tabindex="-1">Hi — put the picture back together</h2>
+        <p class="intro compact" id="puzzle-instruction">Drag a piece onto another to swap them, or tap one piece and then another.</p>
+      </header>
+
+      <div class="puzzle-wrap" id="puzzle-wrap">
+        <div class="puzzle-frame">
+          <div id="puzzle-board" class="puzzle-board" role="group" aria-label="Jigsaw puzzle pieces"></div>
+
+          <div id="puzzle-solved-image" class="puzzle-solved-image" hidden>
+            <img id="solved-img" alt="">
+          </div>
+
+          <div id="puzzle-peek" class="puzzle-peek" hidden aria-hidden="true">
+            <img id="peek-img" alt="">
+          </div>
+
+          <div id="confetti-box" class="confetti-box" aria-hidden="true"></div>
+        </div>
+
+        <p id="puzzle-status" class="status-message" aria-live="polite"></p>
+
+        <div id="puzzle-controls" class="button-row puzzle-controls">
+          <button id="peek-button" class="btn btn-secondary" type="button">Peek</button>
+          <button id="shuffle-button" class="btn btn-ghost" type="button">Shuffle again</button>
+        </div>
+
+        <div id="puzzle-solved" class="solved-box card-lite" hidden>
+          <svg class="accent-icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+          <h3 id="solved-heading">You did it!</h3>
+          <p id="solved-text">Every piece is in place. The next surprise is ready when you are.</p>
+          <button id="puzzle-next-button" class="btn btn-primary" type="button">Next surprise</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Page 2: memory quiz ===================== -->
+    <section id="page-2" class="page page-quiz" aria-labelledby="quiz-heading" hidden>
+      <div class="step-nav" data-step-nav aria-label="Surprises"></div>
+
+      <div class="narrow-wrap">
+        <header class="page-head">
+          <p class="eyebrow" id="quiz-eyebrow">Surprise two</p>
+          <h2 id="quiz-heading" tabindex="-1">A little quiz</h2>
+          <p class="intro" id="quiz-intro">Answer at your own pace. There is no score and no way to fail.</p>
+        </header>
+
+        <div id="quiz-card" class="card quiz-card">
+          <div class="quiz-progress-row">
+            <p id="quiz-progress-text" class="quiz-progress-text">Question 1 of 5</p>
+          </div>
+          <div class="progress-track" role="progressbar" aria-label="Quiz progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-valuetext="Question 1 of 5" id="quiz-progress-bar-wrap">
+            <div id="quiz-progress-bar" class="progress-bar"></div>
+          </div>
+
+          <h3 id="quiz-question" class="quiz-question">Question</h3>
+
+          <div id="quiz-options" class="quiz-options"></div>
+
+          <form id="quiz-text-form" class="quiz-text-form" hidden novalidate>
+            <label class="sr-only" for="quiz-text-input">Your answer</label>
+            <input id="quiz-text-input" type="text" autocomplete="off" placeholder="Type your answer here">
+            <button id="quiz-check-button" class="btn btn-primary" type="submit">Check answer</button>
+          </form>
+
+          <p id="quiz-empty-message" class="error-message" role="alert" hidden></p>
+          <p id="quiz-feedback" class="quiz-feedback" aria-live="polite" hidden></p>
+          <p id="quiz-hint" class="quiz-hint" aria-live="polite" hidden></p>
+
+          <div id="quiz-note" class="quiz-note" hidden>
+            <h4 id="quiz-correct-heading">That's right</h4>
+            <p id="quiz-note-text"></p>
+            <button id="quiz-continue-button" class="btn btn-primary" type="button">Continue</button>
+          </div>
+        </div>
+
+        <div id="quiz-done-card" class="card quiz-card" hidden>
+          <svg class="accent-icon" aria-hidden="true"><use href="#icon-rose"></use></svg>
+          <h3 id="quiz-done-heading">Quiz finished — nicely done</h3>
+          <p id="quiz-done-text">Your envelopes are waiting on the next page.</p>
+          <button id="quiz-done-button" class="btn btn-primary" type="button">Go to your envelopes</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Page 3: envelope of memories ===================== -->
+    <section id="page-3" class="page page-envelopes" aria-labelledby="envelopes-heading" hidden>
+      <div class="step-nav" data-step-nav aria-label="Surprises"></div>
+
+      <div class="wide-wrap">
+        <header class="page-head">
+          <p class="eyebrow" id="envelopes-eyebrow">Surprise three</p>
+          <h2 id="envelopes-heading" tabindex="-1">Envelopes, just for you</h2>
+          <p class="intro" id="envelopes-intro">Tap an envelope to open it. Open every envelope to reach the birthday note at the end.</p>
+          <p id="opened-count" class="opened-count" aria-live="polite">0 of 5 opened</p>
+        </header>
+
+        <div id="envelope-desk" class="envelope-desk"></div>
+
+        <div id="birthday-note" class="card birthday-note" hidden>
+          <div class="washi washi-note" aria-hidden="true"></div>
+          <svg class="accent-icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+          <h3 id="birthday-note-heading">A birthday note, just for you</h3>
+          <p id="birthday-message"></p>
+          <button id="envelopes-next-button" class="btn btn-primary" type="button">Continue to the next surprise</button>
+        </div>
+      </div>
+
+      <!-- Opened envelope overlay -->
+      <div id="envelope-overlay" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="overlay-title">
+        <div class="overlay-backdrop" data-close-overlay></div>
+        <div class="overlay-panel envelope-panel">
+          <div class="big-envelope" id="big-envelope" aria-hidden="true">
+            <div class="big-envelope-letter" id="big-envelope-letter">
+              <svg class="accent-icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
+            </div>
+            <div class="big-envelope-body"></div>
+            <div class="big-envelope-flap"></div>
+            <div class="big-envelope-seal"><svg class="accent-icon" aria-hidden="true"><use href="#icon-rose"></use></svg></div>
+          </div>
+
+          <figure class="polaroid" id="overlay-polaroid">
+            <button id="overlay-photo-button" class="photo-button" type="button" aria-label="Make photo bigger">
+              <span class="photo-frame">
+                <img id="overlay-photo" alt="" hidden>
+                <span id="overlay-photo-placeholder" class="photo-placeholder" hidden>
+                  <span class="photo-placeholder-icon" aria-hidden="true"></span>
+                  <span id="overlay-photo-placeholder-title">Photo coming soon</span>
+                  <span id="overlay-photo-placeholder-text" class="photo-placeholder-text">Add the photo file, or update its path in content.js.</span>
+                </span>
+              </span>
+            </button>
+            <figcaption>
+              <h3 id="overlay-title">Memory title</h3>
+              <p class="polaroid-date" id="overlay-date"></p>
+              <p id="overlay-caption"></p>
+              <p class="enlarge-hint" id="enlarge-hint">Tap the photo to make it bigger</p>
+            </figcaption>
+          </figure>
+
+          <button id="overlay-close-button" class="btn btn-secondary overlay-close" type="button">Close</button>
+        </div>
+      </div>
+
+      <!-- Enlarged photo layer -->
+      <div id="photo-lightbox" class="overlay lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+        <div class="overlay-backdrop" data-close-lightbox></div>
+        <div class="overlay-panel lightbox-panel">
+          <h3 id="lightbox-title" class="sr-only">Enlarged photo</h3>
+          <div class="lightbox-frame">
+            <img id="lightbox-photo" alt="" hidden>
+            <div id="lightbox-placeholder" class="photo-placeholder lightbox-placeholder" hidden>
+              <span class="photo-placeholder-icon" aria-hidden="true"></span>
+              <span id="lightbox-placeholder-title">Photo coming soon</span>
+              <span id="lightbox-placeholder-text" class="photo-placeholder-text">Add the photo file, or update its path in content.js.</span>
+            </div>
+          </div>
+          <button id="lightbox-close-button" class="btn btn-secondary" type="button">Close</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Page 4: still being wrapped ===================== -->
+    <section id="page-4" class="page page-wrapped" aria-labelledby="page-four-heading" hidden>
+      <div class="step-nav" data-step-nav aria-label="Surprises"></div>
+      <div class="narrow-wrap">
+        <div class="card wrapped-card">
+          <div class="washi washi-wrapped" aria-hidden="true"></div>
+          <svg class="accent-icon accent-rose-wrapped" aria-hidden="true"><use href="#icon-rose"></use></svg>
+          <p class="eyebrow" id="page-four-eyebrow">Surprise four</p>
+          <h2 id="page-four-heading" tabindex="-1">Still being wrapped</h2>
+          <p id="page-four-text">This page is a placeholder for now.</p>
+          <button id="page-four-button" class="btn btn-primary" type="button">Unwrap the next one</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== Page 5: still being wrapped ===================== -->
+    <section id="page-5" class="page page-wrapped" aria-labelledby="page-five-heading" hidden>
+      <div class="step-nav" data-step-nav aria-label="Surprises"></div>
+      <div class="narrow-wrap">
+        <div class="card wrapped-card">
+          <div class="washi washi-wrapped" aria-hidden="true"></div>
+          <svg class="accent-icon accent-rose-wrapped" aria-hidden="true"><use href="#icon-heart"></use></svg>
+          <p class="eyebrow" id="page-five-eyebrow">Surprise five</p>
+          <h2 id="page-five-heading" tabindex="-1">Still being wrapped</h2>
+          <p id="page-five-text">This last page is also a placeholder.</p>
+          <button id="page-five-button" class="btn btn-primary" type="button">Back to the first surprise</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Development navigation: fixed to the bottom of the screen while devNavigation is on in content.js. -->
+  <nav class="dev-nav" data-dev-nav aria-label="Development page navigation" hidden>
+    <button class="btn btn-ghost dev-nav-btn" type="button" data-dev-prev aria-label="Previous page (development preview)"><span aria-hidden="true">&#8592;</span> <span data-dev-prev-label>Previous</span></button>
+    <span class="dev-nav-current" data-dev-current aria-live="polite"></span>
+    <button class="btn btn-ghost dev-nav-btn" type="button" data-dev-next aria-label="Next page (development preview)"><span data-dev-next-label>Next</span> <span aria-hidden="true">&#8594;</span></button>
+  </nav>
+
+
+  <noscript>
+    <div class="noscript-note">This birthday surprise sequence needs JavaScript turned on. Please enable JavaScript, then refresh the page.</div>
+  </noscript>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
