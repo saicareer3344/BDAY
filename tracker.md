@@ -97,3 +97,4 @@ All changes below set up the login page so that only the name "Lavanya" (in any 
 - Prepared the website for the existing `Birthday_Website` branch of `saicareer3344/BDAY`. That branch previously contained only a short README; the website's detailed README replaces it.
 - Included `index.html`, `styles.css`, `app.js`, `content.js`, `README.md`, `tracker.md`, `assets/photos/puzzle.jpg`, and the video used by page five (`Birthday_Video.mp4`).
 - Left out the extra root-level `1798610169558.jpg` because no page refers to it. No website functionality was changed for this push.
+- Pushed the website, its video, and this tracker to the `Birthday_Website` branch of `saicareer3344/BDAY` after repository write access became available.
