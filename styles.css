@@ -1387,7 +1387,7 @@ body[data-page="2"] .quiz-hint { background-color: var(--surface); }
 
 .accent-rose-wrapped { width: 22px; height: 22px; margin-bottom: 8px; }
 
-/* ---------- Page 4: vintage diary scroll (the shared page palette stays unchanged) ---------- */
+/* ---------- Diary: envelope, then vintage scroll ---------- */
 .page-four-card {
   --paper: #f1e2c3;
   --paper-edge: #bc986c;
@@ -1402,6 +1402,125 @@ body[data-page="2"] .quiz-hint { background-color: var(--surface); }
   width: min(540px, 100%);
   height: 190px;
   margin: 8px auto 0;
+}
+
+.page-four-envelope {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  left: 50%;
+  width: min(330px, 94%);
+  height: 182px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  transform: translateX(-50%);
+  filter: drop-shadow(0 15px 13px rgba(70, 36, 31, .32));
+  -webkit-tap-highlight-color: transparent;
+}
+.page-four-envelope:disabled { cursor: default; }
+.page-four-envelope-back,
+.page-four-envelope-insert,
+.page-four-envelope-flap,
+.page-four-envelope-front,
+.page-four-envelope-seal { position: absolute; pointer-events: none; }
+.page-four-envelope-back {
+  inset: 15px 3px 5px;
+  border: 1px solid #a47855;
+  border-radius: 5px;
+  background: linear-gradient(135deg, #cfaa7b, #f5dfb1 48%, #b98d62);
+}
+.page-four-envelope-insert {
+  z-index: 1;
+  top: 72px;
+  right: 20px;
+  left: 20px;
+  height: 56px;
+  border: 1px solid #9f7852;
+  border-radius: 48% / 35%;
+  background: linear-gradient(to bottom, #ad8760, #f8e9c9 17%, #e6ca9f 48%, #f5e3be 70%, #a9825b);
+  box-shadow: 0 5px 9px rgba(86, 55, 34, .28);
+}
+.page-four-envelope-insert::before,
+.page-four-envelope-insert::after {
+  content: "";
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 17px;
+  border: 2px solid #a78258;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, #93704e 16%, #eed9b3 25% 42%, #b48b60 48% 57%, #f4e2c0 65%);
+}
+.page-four-envelope-insert::before { left: -7px; }
+.page-four-envelope-insert::after { right: -7px; }
+.page-four-envelope-front {
+  z-index: 2;
+  inset: 15px 3px 5px;
+  border: 1px solid #a47855;
+  border-radius: 4px;
+  background: linear-gradient(145deg, #ead0a1, #d0a674 65%, #b88c60);
+  clip-path: polygon(0 0, 50% 53%, 100% 0, 100% 100%, 0 100%);
+}
+.page-four-envelope-front::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(25deg, rgba(93, 58, 37, .16), transparent 48%);
+}
+.page-four-envelope-flap {
+  z-index: 4;
+  top: 15px;
+  left: 3px;
+  width: calc(100% - 6px);
+  height: 91px;
+  background: linear-gradient(#f7e4ba, #d5af80);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  transform-origin: top center;
+  filter: drop-shadow(0 3px 2px rgba(71, 46, 32, .26));
+}
+.page-four-envelope-seal {
+  z-index: 5;
+  top: 80px;
+  left: calc(50% - 19px);
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 2px solid #8b2839;
+  border-radius: 50%;
+  color: #fbe8ce;
+  background: radial-gradient(circle at 35% 30%, #d85d68, #9f2d42 70%, #6c1b2d);
+  box-shadow: 1px 3px 5px rgba(76, 34, 30, .3);
+}
+.page-four-envelope:hover,
+.page-four-envelope:focus-visible { filter: drop-shadow(0 20px 17px rgba(70, 36, 31, .4)); }
+.page-four-stage.is-extracting .page-four-envelope-flap {
+  animation: diary-envelope-flap 650ms ease-out both;
+}
+.page-four-stage.is-extracting .page-four-envelope-insert {
+  animation: diary-envelope-insert 900ms ease-in-out both;
+}
+.page-four-stage.is-extracting .page-four-envelope-seal {
+  animation: diary-envelope-seal 350ms ease-in both;
+}
+.page-four-stage.is-extracting .page-four-envelope {
+  animation: diary-envelope-leave 1100ms ease-in-out both;
+}
+@keyframes diary-envelope-flap {
+  to { transform: scaleY(-.85); z-index: 0; }
+}
+@keyframes diary-envelope-insert {
+  45% { transform: translateY(-60px); }
+  to { transform: translateY(-102px); }
+}
+@keyframes diary-envelope-seal {
+  to { transform: translateY(25px); opacity: 0; }
+}
+@keyframes diary-envelope-leave {
+  0%, 55% { opacity: 1; }
+  to { transform: translate(-50%, 55px) rotate(-5deg); opacity: 0; }
 }
 
 .page-four-scroll {
@@ -1647,21 +1766,21 @@ body[data-page="2"] .quiz-hint { background-color: var(--surface); }
   margin-bottom: 30px;
   text-align: right;
   color: #705547;
-  font-family: "Segoe Print", "Bradley Hand", cursive;
+  font-family: "Nunito", "Segoe UI", Arial, sans-serif;
   font-size: 1rem;
 }
 .page-four-letter h3,
 .page-four-letter p {
   color: var(--diary-ink);
-  font-family: "Segoe Print", "Bradley Hand", "Comic Sans MS", cursive;
+  font-family: "Nunito", "Segoe UI", Arial, sans-serif;
   font-weight: 400;
 }
 .page-four-letter h3 { margin-bottom: 0; font-size: clamp(1.25rem, 3.5vw, 1.6rem); font-weight: 700; }
 .page-four-letter p {
   max-width: none;
   margin-bottom: 28px;
-  font-size: clamp(1rem, 2.3vw, 1.1rem);
-  line-height: 2;
+  font-size: 1.05rem;
+  line-height: 1.8;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
@@ -1679,11 +1798,15 @@ body[data-page="2"] .quiz-hint { background-color: var(--surface); }
 }
 
 @media (max-width: 560px) {
-  .page-four-letter { padding: 26px 22px 30px; }
+  .page-four-letter { padding: 26px 18px 30px; }
   .page-four-date { margin-bottom: 18px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .page-four-stage.is-extracting .page-four-envelope,
+  .page-four-stage.is-extracting .page-four-envelope-flap,
+  .page-four-stage.is-extracting .page-four-envelope-insert,
+  .page-four-stage.is-extracting .page-four-envelope-seal,
   .page-four-scroll,
   .page-four-stage.is-untying .page-four-bow-left,
   .page-four-stage.is-untying .page-four-bow-right,

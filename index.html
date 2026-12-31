@@ -199,99 +199,16 @@
         <div id="quiz-done-card" class="card quiz-card" hidden>
           <svg class="accent-icon" aria-hidden="true"><use href="#icon-rose"></use></svg>
           <h3 id="quiz-done-heading">Quiz finished — nicely done</h3>
-          <p id="quiz-done-text">Your envelopes are waiting on the next page.</p>
+          <p id="quiz-done-text">Your letter is waiting on the next page.</p>
           <div class="button-row quiz-navigation">
             <button id="quiz-review-button" class="btn btn-secondary" type="button" hidden>Review answers</button>
-            <button id="quiz-done-button" class="btn btn-primary" type="button">Go to your envelopes</button>
+            <button id="quiz-done-button" class="btn btn-primary" type="button">Go to your letter</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ===================== Page 3: envelope of memories ===================== -->
-    <section id="page-3" class="page page-envelopes" aria-labelledby="envelopes-heading" hidden>
-  <div class="diamond-deco diamond-deco-1" aria-hidden="true"></div>
-  <div class="diamond-deco diamond-deco-2" aria-hidden="true"></div>
-  <div class="diamond-deco diamond-deco-3" aria-hidden="true"></div>
-  <div class="diamond-deco diamond-deco-4" aria-hidden="true"></div>
-  <div class="diamond-deco diamond-deco-5" aria-hidden="true"></div>
-  <div class="diamond-deco diamond-deco-6" aria-hidden="true"></div>
-      <div class="step-nav" data-step-nav aria-label="Surprises"></div>
-
-      <div class="wide-wrap">
-        <header class="page-head">
-          <p class="eyebrow" id="envelopes-eyebrow">Surprise three</p>
-          <h2 id="envelopes-heading" tabindex="-1">Envelopes, just for you</h2>
-          <p class="intro" id="envelopes-intro">Tap an envelope to open it. Open every envelope to reach the birthday note at the end.</p>
-          <p id="opened-count" class="opened-count" aria-live="polite">0 of 5 opened</p>
-        </header>
-
-        <div id="envelope-desk" class="envelope-desk"></div>
-
-        <div id="birthday-note" class="card birthday-note" hidden>
-          <div class="washi washi-note" aria-hidden="true"></div>
-          <svg class="accent-icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
-          <h3 id="birthday-note-heading">A birthday note, just for you</h3>
-          <p id="birthday-message"></p>
-          <button id="envelopes-next-button" class="btn btn-primary" type="button">Continue to the next surprise</button>
-        </div>
-      </div>
-
-      <!-- Opened envelope overlay -->
-      <div id="envelope-overlay" class="overlay" hidden role="dialog" aria-modal="true" aria-labelledby="overlay-title">
-        <div class="overlay-backdrop" data-close-overlay></div>
-        <div class="overlay-panel envelope-panel">
-          <div class="big-envelope" id="big-envelope" aria-hidden="true">
-            <div class="big-envelope-letter" id="big-envelope-letter">
-              <svg class="accent-icon" aria-hidden="true"><use href="#icon-heart"></use></svg>
-            </div>
-            <div class="big-envelope-body"></div>
-            <div class="big-envelope-flap"></div>
-            <div class="big-envelope-seal"><svg class="accent-icon" aria-hidden="true"><use href="#icon-rose"></use></svg></div>
-          </div>
-
-          <figure class="polaroid" id="overlay-polaroid">
-            <button id="overlay-photo-button" class="photo-button" type="button" aria-label="Make photo bigger">
-              <span class="photo-frame">
-                <img id="overlay-photo" alt="" hidden>
-                <span id="overlay-photo-placeholder" class="photo-placeholder" hidden>
-                  <span class="photo-placeholder-icon" aria-hidden="true"></span>
-                  <span id="overlay-photo-placeholder-title">Photo coming soon</span>
-                  <span id="overlay-photo-placeholder-text" class="photo-placeholder-text">Add the photo file, or update its path in content.js.</span>
-                </span>
-              </span>
-            </button>
-            <figcaption>
-              <h3 id="overlay-title">Memory title</h3>
-              <p class="polaroid-date" id="overlay-date"></p>
-              <p id="overlay-caption"></p>
-              <p class="enlarge-hint" id="enlarge-hint">Tap the photo to make it bigger</p>
-            </figcaption>
-          </figure>
-
-          <button id="overlay-close-button" class="btn btn-secondary overlay-close" type="button">Close</button>
-        </div>
-      </div>
-
-      <!-- Enlarged photo layer -->
-      <div id="photo-lightbox" class="overlay lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
-        <div class="overlay-backdrop" data-close-lightbox></div>
-        <div class="overlay-panel lightbox-panel">
-          <h3 id="lightbox-title" class="sr-only">Enlarged photo</h3>
-          <div class="lightbox-frame">
-            <img id="lightbox-photo" alt="" hidden>
-            <div id="lightbox-placeholder" class="photo-placeholder lightbox-placeholder" hidden>
-              <span class="photo-placeholder-icon" aria-hidden="true"></span>
-              <span id="lightbox-placeholder-title">Photo coming soon</span>
-              <span id="lightbox-placeholder-text" class="photo-placeholder-text">Add the photo file, or update its path in content.js.</span>
-            </div>
-          </div>
-          <button id="lightbox-close-button" class="btn btn-secondary" type="button">Close</button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== Page 4: ribbon-wrapped letter ===================== -->
+    <!-- ===================== Third surprise: envelope and ribbon-wrapped letter ===================== -->
     <section id="page-4" class="page page-wrapped" aria-labelledby="page-four-heading" hidden>
   <div class="diamond-deco diamond-deco-1" aria-hidden="true"></div>
   <div class="diamond-deco diamond-deco-2" aria-hidden="true"></div>
@@ -304,11 +221,18 @@
         <div class="card wrapped-card page-four-card">
           <div class="washi washi-wrapped" aria-hidden="true"></div>
           <svg class="accent-icon accent-rose-wrapped" aria-hidden="true"><use href="#icon-rose"></use></svg>
-          <p class="eyebrow" id="page-four-eyebrow">Surprise four</p>
+          <p class="eyebrow" id="page-four-eyebrow">Surprise three</p>
           <h2 id="page-four-heading" tabindex="-1">A letter for you</h2>
-          <p id="page-four-text">A little note, tied up just for you.</p>
+          <p id="page-four-text">A little note, waiting inside an envelope.</p>
           <div id="page-four-stage" class="page-four-stage">
-            <button id="page-four-scroll" class="page-four-scroll" type="button" aria-label="Unwrap the letter" aria-expanded="false" aria-controls="page-four-letter">
+            <button id="page-four-envelope" class="page-four-envelope" type="button" aria-label="Open the envelope" aria-controls="page-four-scroll" aria-expanded="false">
+              <span class="page-four-envelope-back" aria-hidden="true"></span>
+              <span class="page-four-envelope-insert" aria-hidden="true"></span>
+              <span class="page-four-envelope-flap" aria-hidden="true"></span>
+              <span class="page-four-envelope-front" aria-hidden="true"></span>
+              <span class="page-four-envelope-seal" aria-hidden="true">♥</span>
+            </button>
+            <button id="page-four-scroll" class="page-four-scroll" type="button" aria-label="Unwrap the letter" aria-expanded="false" aria-controls="page-four-letter" hidden>
               <canvas id="page-four-roll-canvas" class="page-four-roll-canvas" aria-hidden="true"></canvas>
               <span class="page-four-rolled-paper" aria-hidden="true"></span>
               <span class="page-four-ribbon" aria-hidden="true"></span>
@@ -329,7 +253,8 @@
               </div>
             </div>
           </div>
-          <p id="page-four-instruction" class="page-four-instruction">Click the ribbon to unravel the letter</p>
+          <p id="page-four-envelope-instruction" class="page-four-instruction">Click the envelope to take out the rolled letter</p>
+          <p id="page-four-instruction" class="page-four-instruction" hidden>Click the ribbon to unravel the letter</p>
           <button id="page-four-button" class="btn btn-primary" type="button" hidden>Continue to the final surprise</button>
         </div>
       </div>
@@ -348,12 +273,12 @@
         <div class="card wrapped-card page-five-card">
           <div class="washi washi-wrapped" aria-hidden="true"></div>
           <svg class="accent-icon accent-rose-wrapped" aria-hidden="true"><use href="#icon-heart"></use></svg>
-          <p class="eyebrow" id="page-five-eyebrow">Surprise five</p>
+          <p class="eyebrow" id="page-five-eyebrow">Surprise four</p>
           <h2 id="page-five-heading" tabindex="-1">One last gift for you</h2>
           <p id="page-five-text">Press Play to unwrap your final surprise.</p>
           <div id="page-five-gift" class="page-five-gift">
             <video id="page-five-video" preload="metadata" playsinline aria-label="Your birthday video">
-              <source src="Birthday_Video.mp4" type="video/mp4">
+              <source src="assets/photos/Birthday_Video.mp4" type="video/mp4">
               Your browser does not support video playback.
             </video>
             <div id="page-five-cover" class="page-five-cover">
