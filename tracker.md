@@ -133,3 +133,7 @@ All changes below set up the login page so that only the name "Lavanya" (in any 
 - `content.js`: Replaced the fourth-page Lorem Ipsum placeholder with the birthday letter provided by the user, preserving its wording, punctuation, emoji, casing, and paragraph breaks in the single editable `pageFourLetterText` value.
 - `index.html`, `app.js`, and fourth-page styling: Removed the old “Dear Lavanya” salutation. The diary entry now starts with **“Happy Birthday, Lavanya !”** in bold; the remaining letter text keeps its normal weight. The existing diary date and scroll interaction are unchanged.
 - Verified in Chrome that the displayed heading and body recombine to exactly the `pageFourLetterText` value, the birthday line is bold while the body is normal-weight, and the long letter fits at 320px without sideways scrolling.
+
+## Publishing the diary update
+
+- Pushed the latest quiz questions, fourth-page vintage diary animation, personal birthday letter, documentation, and change tracker to the `Birthday_Website` branch of `saicareer3344/BDAY`.
