@@ -37,11 +37,11 @@ window.BDAY_CONTENT = {
       "Something's waiting for you",
       "The first surprise",
       "A little quiz",
-      "Envelopes of memories",
+      "",
       "A letter for you",
       "One last gift for you"
     ],
-    stepLabels: ["Puzzle", "Quiz", "Envelopes", "Next", "Last"],
+    stepLabels: ["Puzzle", "Quiz", "Letter", "Final gift"],
     devPreviousButton: "Previous",
     devNextButton: "Next",
     devCurrentTemplate: "Dev preview \u00b7 Page {current} of {total}",
@@ -92,7 +92,7 @@ window.BDAY_CONTENT = {
     quizBackToCurrentButton: "Back to current question",
     quizBackToResultsButton: "Back to results",
     quizReviewAnswerTemplate: "Correct answer: {answer}",
-    finishQuizButton: "Open your envelopes",
+    finishQuizButton: "Open your letter",
     emptyTypedMessage: "Type an answer first, then tap Check answer.",
     wrongMessages: [
       "Not that one — give it another go.",
@@ -101,8 +101,8 @@ window.BDAY_CONTENT = {
     ],
     hintPrefix: "Hint: ",
     quizDoneHeading: "Quiz finished — nicely done",
-    quizDoneText: "Your envelopes are waiting on the next page.",
-    quizDoneButton: "Go to your envelopes",
+    quizDoneText: "Your letter is waiting on the next page.",
+    quizDoneButton: "Go to your letter",
 
     /* Page 3 — envelopes */
     envelopesEyebrow: "Surprise three",
@@ -128,16 +128,17 @@ window.BDAY_CONTENT = {
     birthdayMessage: "[PLACEHOLDER] Write your birthday message here in content.js. Thank you for being such a great friend — I hope this year brings you good cake, good company, and plenty of reasons to celebrate. Happy birthday!",
 
     /* Page 4 — ribbon-wrapped letter */
-    pageFourEyebrow: "Surprise four",
+    pageFourEyebrow: "Surprise three",
     pageFourHeading: "A letter for you",
-    pageFourText: "A little note, tied up just for you.",
+    pageFourText: "A little note, waiting inside an envelope.",
+    pageFourEnvelopeInstruction: "Click the envelope to take out the rolled letter",
     pageFourOpenButton: "Unwrap the letter",
     pageFourInstruction: "Click the ribbon to unravel the letter",
     pageFourLetterText: `Happy Birthday, Lavanya !
 
-Birthday ku kuttiya edhana note eluthalaame nu yosichen aana paah, elutha aramichaa neriyaa eluthalam polaa namala pathi.
+Birthday ku kuttiya edhana note eluthalaame nu yosichen aana paah, elutha aramichaa neriyaa eluthalam polaa namala pathi 😁.
 
-When I look back at all the tie we spent together, I realize how many kutti kutti things have become memories. Random conversations , movies we watched and talked about , namma bike rides (I really love that), namma kuttti utti kadai ku ponadhu like elaneer karumbu etc, CAT exm time la onna padichadhu , college laa yaarum pakadha bothu kai pudichitu ukandhadhu, sometimes unnecessary arguments , kutti kutti sandaigal , veetu kadhaigal nu neriyaaaa pesirkom neriyaa spend panirkom......and in this journey you have become a big part of a story I enjoy looking back on.
+When I look back at all the time we spent together, I realize how many kutti kutti things have become memories. Random conversations , movies we watched and talked about , namma bike rides (I really love that), namma kuttti utti kadai ku ponadhu like elaneer karumbu etc, CAT exm time la onna padichadhu , college laa yaarum pakadha bothu kai pudichitu ukandhadhu 💖💖, sometimes unnecessary arguments , kutti kutti sandaigal , veetu kadhaigal nu neriyaaaa pesirkom neriyaa spend panirkom......and in this journey you have become a big part of a story I enjoy looking back on🤍🤍🤍.
 
 Innum namma hand hold pannapo un kai epdi feel aachu andha warmth andha anbu epdi irunchu nu still I can feel in my hand. Maths class apo , cat exam apo , exam mudichitu , corridor la , steps laa paaaah cute and wonderful memories 🤣🤣
 
@@ -145,9 +146,9 @@ Unta pesanum nu en vandi eh vechitu dha aramichen ,naa EV otnadhe illa nee kudu 
 
 Coming to our bike rides, naa ipovum andha route la dha office poitu thriumba vandhutu iruken.....daily anga cross panrapo namma memories mattu dha nyabagam varum . Either you or me will be waiting at Arumbakkam station and we will go together from there , similarly retur varapo Chinmaya nagar road eh pudcihi varuvom....vara vazhi laa elaneer or juice nu engayaadhu nintu irupom ...........unaku idhu nyabagam ikaa namma maths maam namala paathutu ponaangalae. sema siripu enaku aniki..........apdiye going forward mmda , en veetu pakkam , un veetu pakkam , roundatana nu apdi ipdi vandhutu irundhom
 
-and how can I forget ANNA TOWER🤣🤣🤣🤣🤣embarrass pani uta aniki..........aana yeah I will remember that for my lifetime
+and how can I forget ANNA TOWER🤣🤣🤣🤣🤣embarrass pani uta aniki..........aana yeah I will remember that funny thing for my lifetime.
 
-there are still a plenty of things i wanna experience with you. i am looking forward to see what memories comes up next 
+there are still a plenty of things i wanna experience with you. i am looking forward to see what memories comes up next✨ 
 
 I hope this year brings you happiness , peace , exciting oppurtunites , growth , happy moments and a plenty of reason to laugh. 
 
@@ -160,7 +161,7 @@ once Again Happiest Birthday my Dear. Lavanya💎
     pageFourButton: "Continue to the final surprise",
 
     /* Page 5 — video gift */
-    pageFiveEyebrow: "Surprise five",
+    pageFiveEyebrow: "Surprise four",
     pageFiveHeading: "One last gift for you",
     pageFiveText: "Press Play to unwrap your final surprise.",
     pageFiveButton: "Back to the first surprise",
@@ -174,13 +175,13 @@ once Again Happiest Birthday my Dear. Lavanya💎
     1) Multiple choice (type omitted or "choice"):
        options: 3 or 4 choices
        correct: must match one option exactly (case is ignored)
-       hint: shown after two wrong tries
+        hint: shown after two wrong tries (or after hintAfterAttempts)
        note: shown after a correct answer
 
     2) Typed answer (type: "text"):
        answer: the answer to accept
        accept: optional extra spellings that also count
-       hint / note: same as above
+        hint / note: same as above
   */
   quiz: [
     {
@@ -200,7 +201,7 @@ once Again Happiest Birthday my Dear. Lavanya💎
     },
     {
       type: "choice",
-      question: "What was the first movie we watched together on our phones?",
+      question: "What was the first movie we watched together on your phone",
       options: ["A. Hi Nanna", "B. Amaran", "C. Lover"],
       correct: "A. Hi Nanna",
       note: "Hi Nanna ❤️ We actually started watching Ante Sundaraniki first, but then switched to Hi Nanna. 🥹"
@@ -209,16 +210,9 @@ once Again Happiest Birthday my Dear. Lavanya💎
       type: "text",
       question: "Which movie did we watch at the exact same time?",
       answer: "Orphan",
-      hint: "We watched it on Amazon Prime at night."
+      hint: "We watched it on Amazon Prime at night.",
+      hintAfterAttempts: 1
     },
-    {
-      type: "text",
-      question: "[PLACEHOLDER Q5] Replace this with your fifth question in content.js.",
-      answer: "[PLACEHOLDER ANSWER]",
-      accept: ["placeholder typed answer"],
-      hint: "[PLACEHOLDER] Add a hint for this question here.",
-      note: "[PLACEHOLDER] Add the short note about this memory here."
-    }
   ],
 
   /*

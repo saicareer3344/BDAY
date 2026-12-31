@@ -6,10 +6,9 @@ one surprise at a time:
 0. **Login** — a name, plus a birthday-date password gate.
 1. **Puzzle** — a 4 × 4 jigsaw (drag, tap-two-to-swap, keyboard, and Peek).
 2. **Quiz** — five memory questions, multiple choice and typed answers.
-3. **Envelopes** — tap scattered envelopes to open photo memories, then a
-   birthday note.
-4. **A letter for you** — tap a ribbon-tied scroll to unroll a letter.
-5. **Video gift** — unwrap and play the final surprise.
+3. **A letter for you** — open the envelope, then tap the ribbon-tied scroll
+   to unroll the diary letter.
+4. **Video gift** — unwrap and play the final surprise.
 
 Plain HTML, CSS and JavaScript only. No framework, no build step, no
 backend, no analytics or tracking.
@@ -19,10 +18,8 @@ backend, no analytics or tracking.
 1. **Change the password in `content.js`.** It ships with the demo setting
    `05032000` (the example date format from the brief) so you can test the
    flow. Replace it with the real birthday in `DDMMYYYY` format.
-2. **Replace every `[PLACEHOLDER]` item** in `content.js`: the quiz
-   questions, the memory titles/captions/dates, and the birthday message.
-3. **Add the memory photos** to `assets/photos/` (see "Adding photos").
-4. Optionally replace `assets/photos/puzzle.jpg` with your own photo.
+2. Edit the quiz questions and diary letter in `content.js` if needed.
+3. Optionally replace `assets/photos/puzzle.jpg` with your own photo.
 
 This password gate is playful, not real security. The password sits in
 `content.js`, where anyone who opens the page source can read it. Treat it
@@ -48,7 +45,7 @@ Then visit `http://localhost:8000` in your browser.
 ## How to edit the content
 
 Almost everything lives in **`content.js`** — wording, the password, the
-quiz, the memories, photo paths and the birthday message. You should not
+quiz, the diary letter and photo paths. You should not
 need to touch `app.js` or `styles.css` for normal edits.
 
 ### The password
@@ -121,33 +118,6 @@ Typed answer (case and extra spaces are ignored):
 
 You can add or remove questions — the progress count follows the list.
 
-### The memories (page 3 envelopes)
-
-Each entry in the `memories` list in `content.js` becomes one envelope:
-
-```js
-{
-  id: "memory-1",
-  photo: "assets/photos/memory-1.jpg",
-  title: "Memory title",
-  date: "A date",
-  caption: "A short caption."
-}
-```
-
-- Give each memory a unique `id`.
-- Add as many or as few as you like. The birthday note at the end appears
-  once every envelope has been opened.
-- Envelopes are scattered at slight angles automatically. On a phone they
-  wrap into a column and the page scrolls if there are many.
-
-### The birthday message
-
-Edit `birthdayMessage` in the `texts` object in `content.js`. It appears
-on page 3 after all envelopes are opened, followed by the button that
-unlocks page 4. It is a placeholder right now — replace it with your own
-words.
-
 ### Other wording
 
 Login messages, puzzle messages, quiz nudges, button labels and the
@@ -157,31 +127,23 @@ letter and video page wording all live in the `texts` object in
 
 ## Adding photos
 
-1. Copy each photo into the `assets/photos/` folder, for example
-   `assets/photos/beach-day.jpg`.
-2. Set that path in the memory's `photo` field in `content.js`
-   (or update the puzzle `image` path).
-3. Keep file names lower-case and avoid spaces if you can.
-
-If a photo file is missing, the envelope and polaroid show a neat
-"Photo coming soon" placeholder instead of a broken image, so the site
-still works while you gather photos.
+Replace `assets/photos/puzzle.jpg` or change `puzzle.image` in
+`content.js` to use a different puzzle photo.
 
 ## Files
 
 | File | What it does |
 | --- | --- |
-| `index.html` | The six page sections and the shared overlays. |
+| `index.html` | The login and four surprise sections. |
 | `styles.css` | All styling. Each page's palette is in CSS variables at the top (`body[data-page="0"]` through `"5"`). |
-| `app.js` | Page logic: `initLogin`, `initPuzzle`, `initQuiz`, `initEnvelopes`, `initPageFour`, `initPageFive`. |
-| `content.js` | Everything editable: password, wording, puzzle settings, quiz, memories, birthday message. |
-| `assets/photos/` | The puzzle photo and your memory photos. |
+| `app.js` | Page logic: login, puzzle, quiz, diary and video gift. |
+| `content.js` | Everything editable: password, wording, puzzle settings, quiz and diary letter. |
+| `assets/photos/` | The puzzle photo and the final-gift video (`Birthday_Video.mp4`). |
 
 ## How progress and locking work
 
 - Progress is saved in the browser's local storage, so a refresh keeps
-  her place: name, unlocked pages, puzzle arrangement, quiz position and
-  opened envelopes.
+  her place: name, unlocked pages, puzzle arrangement and quiz position.
 - A page only opens after the page before it is finished. The step buttons
   at the top of each page only take her to pages already unlocked, and
   there are no page URLs to guess.
@@ -206,13 +168,12 @@ so you can work on page 3, say, without first finishing pages 1 and 2.
   locked sequence. Adding `?dev=1` to the page address switches the bars
   on for that visit, and `?dev=0` switches them off.
 
-## Editing the fourth-page letter
+## Editing the diary letter
 
-The scroll opens when clicked or activated by keyboard. Replace the
-`pageFourLetterText` Lorem Ipsum placeholder in `content.js` with your
-letter. You can also edit `pageFourLetterHeading` and the other `pageFour`
-wording there. The button to continue to the video gift appears after
-the scroll has been opened.
+Open the envelope first, then click or keyboard-activate the rolled letter
+to unroll it. The full birthday letter lives in `pageFourLetterText` in
+`content.js`; its first line is displayed in bold. The button to continue
+to the video gift appears after the scroll has been opened.
 
 ## How to publish it
 
@@ -232,7 +193,8 @@ the site root and keep the `assets/` folder beside it.
   `styles.css`, `app.js`, `content.js` and `assets/` exactly as they are.
 
 After publishing, test it in a private/incognito window and on a phone:
-log in, drag a puzzle piece, answer a quiz question, and open an envelope.
+log in, drag a puzzle piece, answer a quiz question, open the envelope
+and unroll the letter.
 
 ## Testing checklist
 

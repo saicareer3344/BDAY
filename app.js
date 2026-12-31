@@ -1,7 +1,7 @@
 /*
   app.js — page logic. Each surprise is one section in index.html
   and one function below: initLogin, initPuzzle, initQuiz,
-  initEnvelopes, initPageFour and initPageFive.
+  initPageFour and initPageFive.
   Words, questions, photo paths and the password are in content.js.
 */
 (function () {
@@ -126,6 +126,9 @@
         s.unlocked = Math.max(s.unlocked, 4);
       }
     }
+    // Saved visits to the removed envelope page now resume at the diary.
+    if (s.unlocked === 3) s.unlocked = 4;
+    if (s.currentPage === 3) s.currentPage = 4;
     return s;
   }
 
@@ -200,11 +203,13 @@
   }
 
   /* ---------- Page showing: locked pages stay locked ---------- */
+  var PAGE_ORDER = [0, 1, 2, 4, 5];
   var PAGES = [0, 1, 2, 3, 4, 5].map(function (n) { return $("page-" + n); });
   var shownPage = 0;
 
   function showPage(page, opts) {
     var target = clampInt(page, 0, 5, 0);
+    if (target === 3) target = 4;
     var devJump = !!(opts && opts.dev);
     if (target > state.unlocked && !devJump) return false;
 
@@ -250,11 +255,11 @@
     var labels = Array.isArray(T.stepLabels) ? T.stepLabels : [];
     document.querySelectorAll("[data-step-nav]").forEach(function (nav) {
       nav.innerHTML = "";
-      for (var step = 1; step <= 5; step++) {
+      for (var step = 1; step < PAGE_ORDER.length; step++) {
         var btn = document.createElement("button");
         btn.type = "button";
         btn.className = "step-btn";
-        btn.setAttribute("data-step", String(step));
+        btn.setAttribute("data-step", String(PAGE_ORDER[step]));
         btn.setAttribute("data-step-label", labels[step - 1] || ("Surprise " + step));
 
         var number = document.createElement("span");
@@ -296,12 +301,12 @@
       var prevBtn = nav.querySelector("[data-dev-prev]");
       var nextBtn = nav.querySelector("[data-dev-next]");
       var currentEl = nav.querySelector("[data-dev-current]");
-      if (prevBtn) prevBtn.disabled = shownPage <= 0;
-      if (nextBtn) nextBtn.disabled = shownPage >= 5;
+       if (prevBtn) prevBtn.disabled = shownPage <= 0;
+       if (nextBtn) nextBtn.disabled = shownPage >= 5;
       if (currentEl) {
         currentEl.textContent = fillTemplate(
           text("devCurrentTemplate", "Dev preview \u00b7 Page {current} of {total}"),
-          { current: shownPage + 1, total: PAGES.length }
+           { current: PAGE_ORDER.indexOf(shownPage) + 1, total: PAGE_ORDER.length }
         );
       }
     });
@@ -320,13 +325,15 @@
       if (prevBtn) {
         prevBtn.setAttribute("aria-label", prevText + " page (development preview)");
         prevBtn.addEventListener("click", function () {
-          if (shownPage > 0) showPage(shownPage - 1, { dev: true });
+           var previous = PAGE_ORDER[PAGE_ORDER.indexOf(shownPage) - 1];
+           if (previous !== undefined) showPage(previous, { dev: true });
         });
       }
       if (nextBtn) {
         nextBtn.setAttribute("aria-label", nextText + " page (development preview)");
         nextBtn.addEventListener("click", function () {
-          if (shownPage < 5) showPage(shownPage + 1, { dev: true });
+           var next = PAGE_ORDER[PAGE_ORDER.indexOf(shownPage) + 1];
+           if (next !== undefined) showPage(next, { dev: true });
         });
       }
     });
@@ -382,6 +389,7 @@
     setIfPresent("page-four-eyebrow", T.pageFourEyebrow);
     setIfPresent("page-four-heading", T.pageFourHeading);
     setIfPresent("page-four-text", T.pageFourText);
+    setIfPresent("page-four-envelope-instruction", T.pageFourEnvelopeInstruction);
     setIfPresent("page-four-instruction", T.pageFourInstruction);
     if (typeof T.pageFourLetterText === "string") {
       var firstLineEnd = T.pageFourLetterText.indexOf("\n");
@@ -1100,7 +1108,8 @@
 
     function showHintIfDue(question) {
       if (!hintEl) return;
-      if (question && state.quizAttempts >= 2 && question.hint) {
+      var attemptsNeeded = question && question.hintAfterAttempts === 1 ? 1 : 2;
+      if (question && state.quizAttempts >= attemptsNeeded && question.hint) {
         hintEl.textContent = text("hintPrefix", "Hint: ") + question.hint;
         hintEl.hidden = false;
       } else {
@@ -1125,7 +1134,7 @@
       if (!question) {
         state.quizDone = true;
         saveState();
-        unlockPage(3);
+        unlockPage(4);
         renderQuiz(focusFirst);
         return;
       }
@@ -1177,7 +1186,7 @@
 
       if (continueBtn) {
         continueBtn.textContent = state.quizIndex === total - 1
-          ? text("finishQuizButton", "Open your envelopes")
+          ? text("finishQuizButton", "Open your letter")
           : text("continueButton", "Continue");
       }
 
@@ -1281,9 +1290,9 @@
           state.quizIndex = QUIZ.length;
           state.quizAttempts = 0;
           saveState();
-          unlockPage(3);
+          unlockPage(4);
           renderQuiz(false);
-          showPage(3);
+          showPage(4);
           return;
         }
         state.quizIndex += 1;
@@ -1294,7 +1303,7 @@
     }
 
     if (doneBtn) {
-      doneBtn.addEventListener("click", function () { showPage(3); });
+      doneBtn.addEventListener("click", function () { showPage(4); });
     }
 
     renderQuiz(false);
@@ -1560,6 +1569,8 @@
   function initPageFour() {
     var btn = $("page-four-button");
     var stage = $("page-four-stage");
+    var envelope = $("page-four-envelope");
+    var envelopeInstruction = $("page-four-envelope-instruction");
     var scroll = $("page-four-scroll");
     var canvas = $("page-four-roll-canvas");
     var mask = $("page-four-letter-mask");
@@ -1567,8 +1578,8 @@
     var heading = $("page-four-letter-heading");
     var instruction = $("page-four-instruction");
     var rollUp = $("page-four-roll-up");
-    if (!btn || !stage || !scroll || !mask || !letter || !rollUp) return;
-    var phase = "closed";
+    if (!btn || !stage || !envelope || !scroll || !mask || !letter || !rollUp) return;
+    var phase = "sealed";
     var timers = [];
     var frame = null;
     var progress = 0;
@@ -1733,24 +1744,50 @@
       timers = [];
       if (frame !== null) window.cancelAnimationFrame(frame);
       frame = null;
-      phase = "closed";
+      phase = "sealed";
       progress = 0;
-      stage.classList.remove("is-untying", "is-unrolling", "is-settling", "is-open", "is-rolling", "is-tying");
+      stage.classList.remove("is-extracting", "is-untying", "is-unrolling", "is-settling", "is-open", "is-rolling", "is-tying");
       stage.style.height = "";
+      envelope.hidden = false;
+      envelope.disabled = false;
+      envelope.setAttribute("aria-expanded", "false");
+      if (envelopeInstruction) envelopeInstruction.hidden = false;
       mask.hidden = true;
       mask.style.top = "";
       mask.style.height = "";
       letter.hidden = true;
-      scroll.hidden = false;
+      scroll.hidden = true;
       scroll.style.top = "";
       scroll.style.height = "";
       scroll.disabled = false;
       scroll.setAttribute("aria-expanded", "false");
       rollUp.disabled = false;
       btn.hidden = true;
-      if (instruction) instruction.hidden = false;
+      if (instruction) instruction.hidden = true;
       drawRoll(0);
     }
+
+    envelope.addEventListener("click", function () {
+      if (phase !== "sealed") return;
+      phase = "extracting";
+      envelope.disabled = true;
+      envelope.setAttribute("aria-expanded", "true");
+      if (envelopeInstruction) envelopeInstruction.hidden = true;
+      function revealScroll() {
+        envelope.hidden = true;
+        stage.classList.remove("is-extracting");
+        scroll.hidden = false;
+        if (instruction) instruction.hidden = false;
+        phase = "closed";
+        drawRoll(0);
+        scroll.focus({ preventScroll: true });
+      }
+      if (prefersReducedMotion) revealScroll();
+      else {
+        stage.classList.add("is-extracting");
+        schedule(revealScroll, 1100);
+      }
+    });
 
     scroll.setAttribute("aria-label", text("pageFourOpenButton", "Unwrap the letter"));
     scroll.addEventListener("click", function () {
@@ -1836,7 +1873,7 @@
     });
 
     window.addEventListener("resize", function () {
-      if (phase === "closed" || phase === "untying" || phase === "tying") drawRoll(progress);
+      if (phase === "sealed" || phase === "extracting" || phase === "closed" || phase === "untying" || phase === "tying") drawRoll(progress);
       else {
         letterHeight = letter.offsetHeight;
         renderPaper(progress);
@@ -1938,7 +1975,6 @@
     initLogin();
     initPuzzle();
     initQuiz();
-    initEnvelopes();
     initPageFour();
     initPageFive();
     updateGreetings();

@@ -137,3 +137,26 @@ All changes below set up the login page so that only the name "Lavanya" (in any 
 ## Publishing the diary update
 
 - Pushed the latest quiz questions, fourth-page vintage diary animation, personal birthday letter, documentation, and change tracker to the `Birthday_Website` branch of `saicareer3344/BDAY`.
+
+## Mobile letter readability
+
+- Replaced the device-dependent handwriting fonts on the fourth-page diary with the site's existing Nunito font, so the date and letter render consistently on mobile and desktop. Kept the birthday heading bold and the letter body normal-weight, with comfortable text size, spacing, and slightly wider paper margins on phones.
+- Corrected only “tie” to “time” in the letter's “When I look back…” paragraph; all other wording remains unchanged.
+- Checked the open letter at 320px, 390px, and 768px in Chrome: the text matches `pageFourLetterText`, stays above 16px, fits without horizontal scrolling, and keeps only the birthday heading bold.
+
+## Envelope moved into the diary surprise
+
+- Removed the separate envelope-of-memories screen from the site and its step navigation. Finishing the quiz now goes directly to the diary surprise; the final video gift still follows it. Existing visits saved on the removed screen resume at the diary instead of a blank page. Historical memory data in `content.js` was left untouched.
+- The diary surprise starts with a single clickable envelope. Opening it reveals the familiar red-ribbon scroll; tapping the scroll still unties and unrolls the original letter. Rolling it back leaves the scroll available, while leaving and returning to the surprise resets the envelope.
+- Added a layered parchment envelope with a flap, wax-style seal, and a visible cylindrical rolled insert. The opening sequence reveals the roll, supports keyboard activation and reduced motion, and keeps the original diary and final gift interactions.
+- Checked the envelope on a phone-sized screen and visually inspected its extraction mid-animation. Tested the quiz-to-diary route, opening and rolling up, revisiting, mobile layout and reduced-motion behavior in Chrome.
+
+## Fourth quiz question hint
+
+- Set the fourth question's existing Amazon Prime hint to appear immediately after the first wrong answer. Other questions still wait for two wrong tries; the hint wording and answers are unchanged.
+- Verified in Chrome that the fourth question displays its hint after one incorrect typed answer, while the first question does not show its hint after one incorrect choice.
+
+## Updated final-gift video
+
+- Changed the final-gift video source in `index.html` to the new `assets/photos/Birthday_Video.mp4` file. The gift-wrap, Play, Replay, and navigation controls remain as they were.
+- Confirmed in Chrome that the new path loads video metadata successfully (25 seconds, 2560×1440) without a media error.
