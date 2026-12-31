@@ -98,3 +98,42 @@ All changes below set up the login page so that only the name "Lavanya" (in any 
 - Included `index.html`, `styles.css`, `app.js`, `content.js`, `README.md`, `tracker.md`, `assets/photos/puzzle.jpg`, and the video used by page five (`Birthday_Video.mp4`).
 - Left out the extra root-level `1798610169558.jpg` because no page refers to it. No website functionality was changed for this push.
 - Pushed the website, its video, and this tracker to the `Birthday_Website` branch of `saicareer3344/BDAY` after repository write access became available.
+
+## Two movie quiz questions
+
+- `content.js`: Replaced the third quiz placeholder with a multiple-choice question about the first movie watched together on phones. **A. Hi Nanna** is correct, and the answer note includes the memory about starting Ante Sundaraniki before switching movies.
+- `content.js`: Replaced the fourth quiz placeholder with a typed-answer question about watching a movie at the exact same time. **Orphan** is accepted regardless of capitalization; after two wrong tries, the hint mentions watching it on Amazon Prime at night.
+- The nickname and restaurant questions remain unchanged; the fifth question is still a placeholder.
+
+## Fourth-page ribbon letter
+
+- `index.html`: Replaced the fourth page's placeholder with a scroll-shaped letter tied with a ribbon and bow. A short instruction sits below it; clicking the scroll reveals a Lorem Ipsum letter addressed to Lavanya. The continue button appears only after the letter is opened.
+- `styles.css`: Added fourth-page-only scroll, ribbon, bow and unfurl styles using the existing pink theme colors. The layout works on narrow screens and removes animations for reduced-motion users.
+- `content.js` and `app.js`: Made the letter text and labels editable in `content.js`, wired click and keyboard activation of the scroll, and kept the existing page-four-to-page-five unlock flow.
+- `README.md`: Updated the page overview and explained where to replace the letter placeholder.
+- Tested opening the scroll, revealing the letter and continuing to the video page in Chrome, including phone-width layouts without sideways scrolling.
+
+## Vintage diary letter refinement (page four only)
+
+- `index.html`: Rebuilt the fourth-page scroll with layered rolled parchment, a red ribbon, two bow loops, a knot and ribbon tails. The opened diary now shows the date **1/1/27**, the editable letter, and a **Roll up letter** button.
+- `styles.css`: Added aged paper shading and fibers, stained and uneven diary-page edges, faint writing lines, a curled corner, readable handwritten-style text, a floating scroll and ribbon hover movement. The ribbon unties and falls, then the scroll unfurls; rolling it back reverses the sequence. These styles are limited to page four.
+- `content.js`: Set the instruction to “Click the ribbon to unwrap the letter” and added editable wording for the roll-up button. The Lorem Ipsum letter remains in `pageFourLetterText` so it can be replaced later.
+- `app.js`: Added a guarded opening/closing sequence so repeat clicks cannot interrupt it. The diary expands to fit longer text, responds to window resizing, restores focus appropriately and skips the animation when reduced motion is preferred. Leaving page four resets and closes the diary, so it always starts wrapped on the next visit. The existing button to continue to page five remains available after opening.
+- Verified the initial closed state, timed opening, date, repeat-click guard, roll-up, long-letter sizing and mobile/tablet/desktop widths in Chrome; also verified immediate open/close with reduced motion and that leaving during or after the animation resets the scroll.
+
+## Physical scroll unrolling (page four)
+
+- Replaced page four's whole-letter scaling/fading with a moving paper roll. After the red ribbon unties, a shaded cylindrical roll travels down the letter as the flat diary page and its handwriting are exposed behind it. The cylinder shrinks and its paper seam rotates; the curled edge settles at the end. Closing reverses the roll and re-ties the ribbon.
+- Added a lightweight canvas drawing of the cylinder, layered spiral paper ends, shading, grain, shadows and curved-surface ink. The diary text itself remains readable HTML, not a stretched image. If canvas is unavailable, the existing CSS paper cylinder acts as a fallback.
+- Updated the instruction to **“Click the ribbon to unravel the letter”** and the closing label to **“Roll up the letter”** in `content.js` and page-four markup. The date **1/1/27** and editable Lorem Ipsum letter remain in place.
+- Tested and visually inspected screenshots of the closed, partially unrolled and fully open scroll in Chrome. Verified the moving edge and decreasing cylinder diameter, reverse motion, long-letter layout at mobile/tablet/desktop widths, reduced-motion behavior and the CSS fallback.
+
+## Personal birthday letter
+
+- `content.js`: Replaced the fourth-page Lorem Ipsum placeholder with the birthday letter provided by the user, preserving its wording, punctuation, emoji, casing, and paragraph breaks in the single editable `pageFourLetterText` value.
+- `index.html`, `app.js`, and fourth-page styling: Removed the old “Dear Lavanya” salutation. The diary entry now starts with **“Happy Birthday, Lavanya !”** in bold; the remaining letter text keeps its normal weight. The existing diary date and scroll interaction are unchanged.
+- Verified in Chrome that the displayed heading and body recombine to exactly the `pageFourLetterText` value, the birthday line is bold while the body is normal-weight, and the long letter fits at 320px without sideways scrolling.
+
+## Publishing the diary update
+
+- Pushed the latest quiz questions, fourth-page vintage diary animation, personal birthday letter, documentation, and change tracker to the `Birthday_Website` branch of `saicareer3344/BDAY`.

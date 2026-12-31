@@ -382,6 +382,19 @@
     setIfPresent("page-four-eyebrow", T.pageFourEyebrow);
     setIfPresent("page-four-heading", T.pageFourHeading);
     setIfPresent("page-four-text", T.pageFourText);
+    setIfPresent("page-four-instruction", T.pageFourInstruction);
+    if (typeof T.pageFourLetterText === "string") {
+      var firstLineEnd = T.pageFourLetterText.indexOf("\n");
+      var letterHeading = $("page-four-letter-heading");
+      var letterBody = $("page-four-letter-text");
+      if (letterHeading) letterHeading.textContent = firstLineEnd === -1
+        ? T.pageFourLetterText
+        : T.pageFourLetterText.slice(0, firstLineEnd);
+      if (letterBody) letterBody.textContent = firstLineEnd === -1
+        ? ""
+        : T.pageFourLetterText.slice(firstLineEnd + 1);
+    }
+    setIfPresent("page-four-roll-up", T.pageFourRollUpButton);
     setIfPresent("page-four-button", T.pageFourButton);
     setIfPresent("page-five-eyebrow", T.pageFiveEyebrow);
     setIfPresent("page-five-heading", T.pageFiveHeading);
@@ -1543,16 +1556,303 @@
     observer.observe(document.body, { attributes: true, attributeFilter: ["data-page"] });
   }
 
-  /* ===== Page 4: initPageFour — still being wrapped =====
-     To build this surprise later: keep this one section, then
-     grow this one function (swap in your own markup and logic). */
+  /* ===== Page 4: initPageFour — ribbon-wrapped letter ===== */
   function initPageFour() {
     var btn = $("page-four-button");
-    if (!btn) return;
+    var stage = $("page-four-stage");
+    var scroll = $("page-four-scroll");
+    var canvas = $("page-four-roll-canvas");
+    var mask = $("page-four-letter-mask");
+    var letter = $("page-four-letter");
+    var heading = $("page-four-letter-heading");
+    var instruction = $("page-four-instruction");
+    var rollUp = $("page-four-roll-up");
+    if (!btn || !stage || !scroll || !mask || !letter || !rollUp) return;
+    var phase = "closed";
+    var timers = [];
+    var frame = null;
+    var progress = 0;
+    var letterHeight = 0;
+    var rollContext = null;
+
+    try {
+      if (canvas) rollContext = canvas.getContext("2d");
+    } catch (err) { /* CSS paper roll is the fallback when canvas is unavailable. */ }
+    if (rollContext) stage.classList.add("has-canvas");
+
+    function schedule(callback, delay) {
+      timers.push(window.setTimeout(callback, delay));
+    }
+
+    /* Draw a rotating cylindrical sheet with layered spiral end-caps.
+       Canvas is only used for the moving roll; the readable letter stays HTML. */
+    function drawRoll(amount) {
+      if (!rollContext || scroll.hidden) return;
+      var width = scroll.clientWidth;
+      var height = scroll.clientHeight;
+      if (!width || !height) return;
+      var ratio = Math.min(window.devicePixelRatio || 1, 2);
+      var pixelWidth = Math.round(width * ratio);
+      var pixelHeight = Math.round(height * ratio);
+      if (canvas.width !== pixelWidth || canvas.height !== pixelHeight) {
+        canvas.width = pixelWidth;
+        canvas.height = pixelHeight;
+      }
+      var ctx = rollContext;
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+
+      var diameter = height - 24;
+      var cy = height / 2;
+      var top = cy - diameter / 2;
+      var cap = Math.max(3, Math.min(20, diameter * .23));
+      var left = cap + 6;
+      var right = width - cap - 6;
+      var rotation = amount * Math.PI * 7;
+
+      ctx.save();
+      ctx.shadowColor = "rgba(74, 45, 31, .4)";
+      ctx.shadowBlur = Math.min(22, diameter * .2);
+      ctx.shadowOffsetY = Math.min(14, diameter * .12);
+      ctx.fillStyle = "#c9a77c";
+      ctx.fillRect(left, top, right - left, diameter);
+      ctx.restore();
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(left, top, right - left, diameter);
+      ctx.clip();
+      var shading = ctx.createLinearGradient(0, top, 0, top + diameter);
+      shading.addColorStop(0, "#9d7956");
+      shading.addColorStop(.12, "#f4e5c4");
+      shading.addColorStop(.3, "#dfc39a");
+      shading.addColorStop(.52, "#f8ebcf");
+      shading.addColorStop(.78, "#c8a67f");
+      shading.addColorStop(1, "#826246");
+      ctx.fillStyle = shading;
+      ctx.fillRect(left, top, right - left, diameter);
+
+      /* Grain and the moving paper seam make the surface visibly rotate. */
+      for (var i = 0; i < 27; i++) {
+        var grainY = top + ((i * 37 + amount * 140) % Math.max(diameter, 1));
+        ctx.fillStyle = i % 3 === 0 ? "rgba(102, 69, 42, .11)" : "rgba(255, 250, 230, .12)";
+        ctx.fillRect(left + 4, grainY, right - left - 8, Math.max(.4, diameter / 210));
+      }
+      var seamY = cy + Math.sin(rotation) * diameter * .37;
+      ctx.beginPath();
+      for (var x = left; x <= right; x += 10) {
+        var y = seamY + Math.sin((x - left) / 36) * Math.min(3, diameter * .04);
+        if (x === left) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = "rgba(102, 68, 39, .28)";
+      ctx.lineWidth = Math.max(.7, diameter / 90);
+      ctx.stroke();
+      if (amount > .08 && Math.cos(rotation) > .22 && diameter > 32) {
+        var ink = $("page-four-letter-text").textContent;
+        var excerpt = ink.slice(Math.floor(amount * Math.max(0, ink.length - 32)), 32 + Math.floor(amount * Math.max(0, ink.length - 32)));
+        ctx.fillStyle = "rgba(76, 52, 42, .38)";
+        ctx.font = "italic " + Math.min(13, diameter * .12) + "px cursive";
+        ctx.fillText(excerpt, left + 26, cy + Math.sin(rotation) * diameter * .23, right - left - 48);
+      }
+      ctx.restore();
+
+      /* Coiled layers at both ends shrink as the paper unrolls. */
+      [left, right].forEach(function (endX) {
+        ctx.save();
+        ctx.shadowColor = "rgba(64, 39, 25, .28)";
+        ctx.shadowBlur = 6;
+        ctx.fillStyle = "#d2b48b";
+        ctx.beginPath();
+        ctx.ellipse(endX, cy, cap, diameter / 2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+        var endShade = ctx.createRadialGradient(endX - cap * .18, cy - diameter * .12, 1, endX, cy, diameter * .55);
+        endShade.addColorStop(0, "#956d4b");
+        endShade.addColorStop(.26, "#d6b58b");
+        endShade.addColorStop(.68, "#f4e3c3");
+        endShade.addColorStop(1, "#a57e58");
+        ctx.fillStyle = endShade;
+        ctx.beginPath();
+        ctx.ellipse(endX, cy, cap, diameter / 2, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "rgba(110, 78, 48, .55)";
+        ctx.lineWidth = 1;
+        for (var layer = 1; layer <= 3; layer++) {
+          ctx.beginPath();
+          ctx.ellipse(endX, cy, cap * (1 - layer * .2), diameter * (1 - layer * .2) / 2, 0, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+        ctx.beginPath();
+        for (var turn = 0; turn <= 100; turn++) {
+          var angle = turn * Math.PI * 6 / 100 + rotation;
+          var coil = turn / 100 * .55;
+          var sx = endX + Math.cos(angle) * cap * coil;
+          var sy = cy + Math.sin(angle) * diameter * coil / 2;
+          if (!turn) ctx.moveTo(sx, sy);
+          else ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
+      });
+    }
+
+    /* The flat HTML sheet is exposed behind the travelling cylinder.
+       Neither the paper nor its text is ever stretched or scaled. */
+    function renderPaper(amount) {
+      progress = amount;
+      var gap = 85 * (1 - amount);
+      var edge = gap + letterHeight * amount;
+      var diameter = 14 + 112 * Math.pow(1 - amount, .72);
+      var tubeHeight = diameter + 24;
+      mask.style.top = gap + "px";
+      mask.style.height = letterHeight * amount + "px";
+      scroll.style.height = tubeHeight + "px";
+      scroll.style.top = edge - tubeHeight / 2 + "px";
+      stage.style.height = Math.max(190, edge + tubeHeight / 2 + 15) + "px";
+      drawRoll(amount);
+    }
+
+    function animatePaper(from, to, done) {
+      var start = null;
+      function tick(now) {
+        if (start === null) start = now;
+        var elapsed = Math.min(1, (now - start) / 2100);
+        var eased = elapsed * elapsed * (3 - 2 * elapsed);
+        renderPaper(from + (to - from) * eased);
+        if (elapsed < 1) frame = window.requestAnimationFrame(tick);
+        else {
+          frame = null;
+          done();
+        }
+      }
+      frame = window.requestAnimationFrame(tick);
+    }
+
+    function resetLetter() {
+      timers.forEach(function (timer) { window.clearTimeout(timer); });
+      timers = [];
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      frame = null;
+      phase = "closed";
+      progress = 0;
+      stage.classList.remove("is-untying", "is-unrolling", "is-settling", "is-open", "is-rolling", "is-tying");
+      stage.style.height = "";
+      mask.hidden = true;
+      mask.style.top = "";
+      mask.style.height = "";
+      letter.hidden = true;
+      scroll.hidden = false;
+      scroll.style.top = "";
+      scroll.style.height = "";
+      scroll.disabled = false;
+      scroll.setAttribute("aria-expanded", "false");
+      rollUp.disabled = false;
+      btn.hidden = true;
+      if (instruction) instruction.hidden = false;
+      drawRoll(0);
+    }
+
+    scroll.setAttribute("aria-label", text("pageFourOpenButton", "Unwrap the letter"));
+    scroll.addEventListener("click", function () {
+      if (phase !== "closed") return;
+      phase = "untying";
+      scroll.disabled = true;
+      scroll.setAttribute("aria-expanded", "true");
+      if (instruction) instruction.hidden = true;
+      function beginUnrolling() {
+        mask.hidden = false;
+        letter.hidden = false;
+        letterHeight = letter.offsetHeight;
+        renderPaper(0);
+        stage.classList.remove("is-untying");
+        stage.classList.add("is-unrolling");
+        phase = "unrolling";
+        animatePaper(0, 1, settleEdge);
+      }
+      function settleEdge() {
+        stage.classList.remove("is-unrolling");
+        stage.classList.add("is-settling");
+        schedule(finishOpening, 350);
+      }
+      function finishOpening() {
+        timers = [];
+        stage.classList.remove("is-untying", "is-settling");
+        stage.classList.add("is-open");
+        scroll.hidden = true;
+        rollUp.disabled = false;
+        btn.hidden = false;
+        phase = "open";
+        if (heading) heading.focus({ preventScroll: true });
+      }
+
+      if (prefersReducedMotion) {
+        mask.hidden = false;
+        letter.hidden = false;
+        letterHeight = letter.offsetHeight;
+        renderPaper(1);
+        finishOpening();
+      } else {
+        stage.classList.add("is-untying");
+        schedule(beginUnrolling, 550);
+      }
+    });
+
+    rollUp.addEventListener("click", function () {
+      if (phase !== "open") return;
+      phase = "rolling";
+      rollUp.disabled = true;
+      btn.hidden = true;
+      scroll.hidden = false;
+      stage.classList.remove("is-open");
+
+      function reTieRibbon() {
+        mask.hidden = true;
+        letter.hidden = true;
+        stage.classList.remove("is-rolling");
+        if (prefersReducedMotion) finishClosing();
+        else {
+          stage.classList.add("is-tying");
+          phase = "tying";
+          schedule(finishClosing, 550);
+        }
+      }
+      function finishClosing() {
+        timers = [];
+        stage.classList.remove("is-tying");
+        scroll.disabled = false;
+        scroll.setAttribute("aria-expanded", "false");
+        if (instruction) instruction.hidden = false;
+        phase = "closed";
+        scroll.focus({ preventScroll: true });
+      }
+
+      if (prefersReducedMotion) {
+        renderPaper(0);
+        reTieRibbon();
+      } else {
+        stage.classList.add("is-rolling");
+        animatePaper(1, 0, reTieRibbon);
+      }
+    });
+
+    window.addEventListener("resize", function () {
+      if (phase === "closed" || phase === "untying" || phase === "tying") drawRoll(progress);
+      else {
+        letterHeight = letter.offsetHeight;
+        renderPaper(progress);
+      }
+    });
+
+    new MutationObserver(function () {
+      if (shownPage !== 4) resetLetter();
+      else drawRoll(progress);
+    }).observe(document.body, { attributes: true, attributeFilter: ["data-page"] });
+
     btn.addEventListener("click", function () {
       unlockPage(5);
       showPage(5);
     });
+    resetLetter();
   }
 
   /* ===== Page 5: initPageFive — unwrap the video gift ===== */
