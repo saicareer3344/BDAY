@@ -38,7 +38,7 @@ window.BDAY_CONTENT = {
       "The first surprise",
       "A little quiz",
       "Envelopes of memories",
-      "Still being wrapped",
+      "A letter for you",
       "One last gift for you"
     ],
     stepLabels: ["Puzzle", "Quiz", "Envelopes", "Next", "Last"],
@@ -127,11 +127,37 @@ window.BDAY_CONTENT = {
     */
     birthdayMessage: "[PLACEHOLDER] Write your birthday message here in content.js. Thank you for being such a great friend — I hope this year brings you good cake, good company, and plenty of reasons to celebrate. Happy birthday!",
 
-    /* Page 4 — still being wrapped */
+    /* Page 4 — ribbon-wrapped letter */
     pageFourEyebrow: "Surprise four",
-    pageFourHeading: "Still being wrapped",
-    pageFourText: "This page is a placeholder for now. When you are ready, turn it into the next surprise: one new section in index.html and one new function in app.js.",
-    pageFourButton: "Unwrap the next one",
+    pageFourHeading: "A letter for you",
+    pageFourText: "A little note, tied up just for you.",
+    pageFourOpenButton: "Unwrap the letter",
+    pageFourInstruction: "Click the ribbon to unravel the letter",
+    pageFourLetterText: `Happy Birthday, Lavanya !
+
+Birthday ku kuttiya edhana note eluthalaame nu yosichen aana paah, elutha aramichaa neriyaa eluthalam polaa namala pathi.
+
+When I look back at all the tie we spent together, I realize how many kutti kutti things have become memories. Random conversations , movies we watched and talked about , namma bike rides (I really love that), namma kuttti utti kadai ku ponadhu like elaneer karumbu etc, CAT exm time la onna padichadhu , college laa yaarum pakadha bothu kai pudichitu ukandhadhu, sometimes unnecessary arguments , kutti kutti sandaigal , veetu kadhaigal nu neriyaaaa pesirkom neriyaa spend panirkom......and in this journey you have become a big part of a story I enjoy looking back on.
+
+Innum namma hand hold pannapo un kai epdi feel aachu andha warmth andha anbu epdi irunchu nu still I can feel in my hand. Maths class apo , cat exam apo , exam mudichitu , corridor la , steps laa paaaah cute and wonderful memories 🤣🤣
+
+Unta pesanum nu en vandi eh vechitu dha aramichen ,naa EV otnadhe illa nee kudu oru naal try panren nu , adha pathi pesi konja naal la call panni eduthutu vanta............aniki en friends ta laam poi solitu vandhen unna paaka..........enaku EV otanum nradhu laam aduthu dha...UNNA meet panren nradhu dha anga enaku romba perusa terijidhu 
+
+Coming to our bike rides, naa ipovum andha route la dha office poitu thriumba vandhutu iruken.....daily anga cross panrapo namma memories mattu dha nyabagam varum . Either you or me will be waiting at Arumbakkam station and we will go together from there , similarly retur varapo Chinmaya nagar road eh pudcihi varuvom....vara vazhi laa elaneer or juice nu engayaadhu nintu irupom ...........unaku idhu nyabagam ikaa namma maths maam namala paathutu ponaangalae. sema siripu enaku aniki..........apdiye going forward mmda , en veetu pakkam , un veetu pakkam , roundatana nu apdi ipdi vandhutu irundhom
+
+and how can I forget ANNA TOWER🤣🤣🤣🤣🤣embarrass pani uta aniki..........aana yeah I will remember that for my lifetime
+
+there are still a plenty of things i wanna experience with you. i am looking forward to see what memories comes up next 
+
+I hope this year brings you happiness , peace , exciting oppurtunites , growth , happy moments and a plenty of reason to laugh. 
+
+I also hope you keep being yourself. Keep sharing your opinions, asking questions, laughing at silly things, and getting excited about the little things that matter to you. Those are the details that make you who you are. 
+
+once Again Happiest Birthday my Dear. Lavanya💎
+
+~Anish`,
+    pageFourRollUpButton: "Roll up the letter",
+    pageFourButton: "Continue to the final surprise",
 
     /* Page 5 — video gift */
     pageFiveEyebrow: "Surprise five",
@@ -173,20 +199,17 @@ window.BDAY_CONTENT = {
       note: "Our first meal together was at Suprabatham!"
     },
     {
-      type: "text",
-      question: "[PLACEHOLDER Q3] Replace this with a typed-answer question in content.js.",
-      answer: "[PLACEHOLDER ANSWER]",
-      accept: ["placeholder typed answer", "typed placeholder"],
-      hint: "[PLACEHOLDER] Add a hint for this question here.",
-      note: "[PLACEHOLDER] Add the short note about this memory here."
+      type: "choice",
+      question: "What was the first movie we watched together on our phones?",
+      options: ["A. Hi Nanna", "B. Amaran", "C. Lover"],
+      correct: "A. Hi Nanna",
+      note: "Hi Nanna ❤️ We actually started watching Ante Sundaraniki first, but then switched to Hi Nanna. 🥹"
     },
     {
-      type: "choice",
-      question: "[PLACEHOLDER Q4] Replace this with your fourth question in content.js.",
-      options: ["[PLACEHOLDER] Option A", "[PLACEHOLDER] Option B", "[PLACEHOLDER] Option C"],
-      correct: "[PLACEHOLDER] Option A",
-      hint: "[PLACEHOLDER] Add a hint for this question here.",
-      note: "[PLACEHOLDER] Add the short note about this memory here."
+      type: "text",
+      question: "Which movie did we watch at the exact same time?",
+      answer: "Orphan",
+      hint: "We watched it on Amazon Prime at night."
     },
     {
       type: "text",

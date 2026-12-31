@@ -291,7 +291,7 @@
       </div>
     </section>
 
-    <!-- ===================== Page 4: still being wrapped ===================== -->
+    <!-- ===================== Page 4: ribbon-wrapped letter ===================== -->
     <section id="page-4" class="page page-wrapped" aria-labelledby="page-four-heading" hidden>
   <div class="diamond-deco diamond-deco-1" aria-hidden="true"></div>
   <div class="diamond-deco diamond-deco-2" aria-hidden="true"></div>
@@ -301,13 +301,36 @@
   <div class="diamond-deco diamond-deco-6" aria-hidden="true"></div>
       <div class="step-nav" data-step-nav aria-label="Surprises"></div>
       <div class="narrow-wrap">
-        <div class="card wrapped-card">
+        <div class="card wrapped-card page-four-card">
           <div class="washi washi-wrapped" aria-hidden="true"></div>
           <svg class="accent-icon accent-rose-wrapped" aria-hidden="true"><use href="#icon-rose"></use></svg>
           <p class="eyebrow" id="page-four-eyebrow">Surprise four</p>
-          <h2 id="page-four-heading" tabindex="-1">Still being wrapped</h2>
-          <p id="page-four-text">This page is a placeholder for now.</p>
-          <button id="page-four-button" class="btn btn-primary" type="button">Unwrap the next one</button>
+          <h2 id="page-four-heading" tabindex="-1">A letter for you</h2>
+          <p id="page-four-text">A little note, tied up just for you.</p>
+          <div id="page-four-stage" class="page-four-stage">
+            <button id="page-four-scroll" class="page-four-scroll" type="button" aria-label="Unwrap the letter" aria-expanded="false" aria-controls="page-four-letter">
+              <canvas id="page-four-roll-canvas" class="page-four-roll-canvas" aria-hidden="true"></canvas>
+              <span class="page-four-rolled-paper" aria-hidden="true"></span>
+              <span class="page-four-ribbon" aria-hidden="true"></span>
+              <span class="page-four-ribbon-tail page-four-ribbon-tail-left" aria-hidden="true"></span>
+              <span class="page-four-ribbon-tail page-four-ribbon-tail-right" aria-hidden="true"></span>
+              <span class="page-four-bow-loop page-four-bow-left" aria-hidden="true"></span>
+              <span class="page-four-bow-loop page-four-bow-right" aria-hidden="true"></span>
+              <span class="page-four-bow-knot" aria-hidden="true"></span>
+            </button>
+            <div id="page-four-letter-mask" class="page-four-letter-mask" hidden>
+              <div id="page-four-letter" class="page-four-letter" role="region" aria-labelledby="page-four-letter-heading" hidden>
+                <div class="page-four-letter-ink">
+                  <time class="page-four-date" datetime="2027-01-01">1/1/27</time>
+                  <h3 id="page-four-letter-heading" tabindex="-1">Happy Birthday, Lavanya !</h3>
+                  <p id="page-four-letter-text"></p>
+                  <button id="page-four-roll-up" class="btn btn-secondary page-four-roll-up" type="button">Roll up the letter</button>
+                </div>
+              </div>
+            </div>
+          </div>
+          <p id="page-four-instruction" class="page-four-instruction">Click the ribbon to unravel the letter</p>
+          <button id="page-four-button" class="btn btn-primary" type="button" hidden>Continue to the final surprise</button>
         </div>
       </div>
     </section>

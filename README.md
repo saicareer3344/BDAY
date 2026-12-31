@@ -8,8 +8,8 @@ one surprise at a time:
 2. **Quiz** — five memory questions, multiple choice and typed answers.
 3. **Envelopes** — tap scattered envelopes to open photo memories, then a
    birthday note.
-4. **Still being wrapped** — a placeholder page, ready for a later surprise.
-5. **Still being wrapped** — a second placeholder page, ready for later.
+4. **A letter for you** — tap a ribbon-tied scroll to unroll a letter.
+5. **Video gift** — unwrap and play the final surprise.
 
 Plain HTML, CSS and JavaScript only. No framework, no build step, no
 backend, no analytics or tracking.
@@ -151,7 +151,7 @@ words.
 ### Other wording
 
 Login messages, puzzle messages, quiz nudges, button labels and the
-"Still being wrapped" pages all live in the `texts` object in
+letter and video page wording all live in the `texts` object in
 `content.js`. Template words such as `{name}`, `{current}`, `{total}`,
 `{done}` are filled in automatically.
 
@@ -206,16 +206,13 @@ so you can work on page 3, say, without first finishing pages 1 and 2.
   locked sequence. Adding `?dev=1` to the page address switches the bars
   on for that visit, and `?dev=0` switches them off.
 
-## Building pages 4 and 5 later
+## Editing the fourth-page letter
 
-Both pages are already wired into the unlock order as simple
-"Still being wrapped" pages. Each new surprise needs:
-
-1. Markup inside its existing `<section>` in `index.html`.
-2. Logic in its one function in `app.js` (`initPageFour` / `initPageFive`).
-3. Wording in `content.js`, so the text stays easy to edit.
-4. Any new styling in `styles.css`, reusing the page 4 / 5 palette
-   variables.
+The scroll opens when clicked or activated by keyboard. Replace the
+`pageFourLetterText` Lorem Ipsum placeholder in `content.js` with your
+letter. You can also edit `pageFourLetterHeading` and the other `pageFour`
+wording there. The button to continue to the video gift appears after
+the scroll has been opened.
 
 ## How to publish it
 
