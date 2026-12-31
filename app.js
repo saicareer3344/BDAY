@@ -182,17 +182,6 @@
     } catch (err) { /* history update is a nice-to-have only */ }
   }
 
-  /* Development navigation: on while building pages (the content.js
-     devNavigation setting, or ?dev=1). Add ?dev=0 to hide it. */
-  var devNavigationEnabled = (function () {
-    try {
-      var devParams = new URLSearchParams(window.location.search);
-      if (devParams.get("dev") === "1") return true;
-      if (devParams.get("dev") === "0") return false;
-    } catch (err) { /* fall through to the content.js setting */ }
-    return CONTENT.devNavigation === true;
-  })();
-
   var state = resetRequested ? defaultState() : loadState();
 
   function unlockPage(page) {
@@ -206,18 +195,27 @@
   var PAGE_ORDER = [0, 1, 2, 4, 5];
   var PAGES = [0, 1, 2, 3, 4, 5].map(function (n) { return $("page-" + n); });
   var shownPage = 0;
+  var diaryIsOpen = false;
+
+  function canAdvanceFromCurrent() {
+    if (shownPage === 0) return state.loggedIn;
+    if (shownPage === 1) return state.puzzleSolved;
+    if (shownPage === 2) return state.quizDone;
+    if (shownPage === 4) return diaryIsOpen;
+    return false;
+  }
 
   function showPage(page, opts) {
     var target = clampInt(page, 0, 5, 0);
     if (target === 3) target = 4;
-    var devJump = !!(opts && opts.dev);
-    if (target > state.unlocked && !devJump) return false;
+    if (target > state.unlocked) return false;
+    if (target > shownPage && !(opts && opts.restore) &&
+        (PAGE_ORDER.indexOf(target) !== PAGE_ORDER.indexOf(shownPage) + 1 ||
+        !canAdvanceFromCurrent())) return false;
 
     shownPage = target;
-    if (!devJump) {
-      state.currentPage = target;
-      saveState();
-    }
+    state.currentPage = target;
+    saveState();
 
     PAGES.forEach(function (section, index) {
       if (!section) return;
@@ -235,7 +233,6 @@
     }
 
     updateStepNavs();
-    updateDevNavs();
 
     if (!opts || opts.keepScroll !== true) {
       window.scrollTo(0, 0);
@@ -281,7 +278,9 @@
     document.querySelectorAll(".step-btn").forEach(function (btn) {
       var step = parseInt(btn.getAttribute("data-step"), 10);
       var label = btn.getAttribute("data-step-label");
-      var isLocked = step > state.unlocked;
+      var isLocked = step > state.unlocked ||
+        (step > shownPage && (PAGE_ORDER.indexOf(step) !== PAGE_ORDER.indexOf(shownPage) + 1 ||
+          !canAdvanceFromCurrent()));
       btn.disabled = isLocked;
       if (step === shownPage) {
         btn.setAttribute("aria-current", "page");
@@ -291,54 +290,6 @@
         btn.setAttribute("aria-label", isLocked ? label + " (locked)" : label);
       }
     });
-  }
-
-  /* ---------- Development navigation (Previous / Next fixed at the bottom) ---------- */
-  function updateDevNavs() {
-    document.querySelectorAll("[data-dev-nav]").forEach(function (nav) {
-      nav.hidden = !devNavigationEnabled;
-      if (!devNavigationEnabled) return;
-      var prevBtn = nav.querySelector("[data-dev-prev]");
-      var nextBtn = nav.querySelector("[data-dev-next]");
-      var currentEl = nav.querySelector("[data-dev-current]");
-       if (prevBtn) prevBtn.disabled = shownPage <= 0;
-       if (nextBtn) nextBtn.disabled = shownPage >= 5;
-      if (currentEl) {
-        currentEl.textContent = fillTemplate(
-          text("devCurrentTemplate", "Dev preview \u00b7 Page {current} of {total}"),
-           { current: PAGE_ORDER.indexOf(shownPage) + 1, total: PAGE_ORDER.length }
-        );
-      }
-    });
-  }
-
-  function initDevNavigation() {
-    document.querySelectorAll("[data-dev-nav]").forEach(function (nav) {
-      var prevBtn = nav.querySelector("[data-dev-prev]");
-      var nextBtn = nav.querySelector("[data-dev-next]");
-      var prevLabel = nav.querySelector("[data-dev-prev-label]");
-      var nextLabel = nav.querySelector("[data-dev-next-label]");
-      var prevText = text("devPreviousButton", "Previous");
-      var nextText = text("devNextButton", "Next");
-      if (prevLabel) prevLabel.textContent = prevText;
-      if (nextLabel) nextLabel.textContent = nextText;
-      if (prevBtn) {
-        prevBtn.setAttribute("aria-label", prevText + " page (development preview)");
-        prevBtn.addEventListener("click", function () {
-           var previous = PAGE_ORDER[PAGE_ORDER.indexOf(shownPage) - 1];
-           if (previous !== undefined) showPage(previous, { dev: true });
-        });
-      }
-      if (nextBtn) {
-        nextBtn.setAttribute("aria-label", nextText + " page (development preview)");
-        nextBtn.addEventListener("click", function () {
-           var next = PAGE_ORDER[PAGE_ORDER.indexOf(shownPage) + 1];
-           if (next !== undefined) showPage(next, { dev: true });
-        });
-      }
-    });
-    if (devNavigationEnabled) document.body.classList.add("dev-nav-on");
-    updateDevNavs();
   }
 
   /* ---------- Static wording from content.js ---------- */
@@ -359,7 +310,6 @@
 
     setIfPresent("puzzle-eyebrow", T.puzzleEyebrow);
     setIfPresent("puzzle-instruction", T.puzzleInstruction);
-    setIfPresent("peek-button", T.peekButton);
     setIfPresent("shuffle-button", T.shuffleButton);
     setIfPresent("solved-text", T.solvedText);
     setIfPresent("puzzle-next-button", T.nextSurpriseButton);
@@ -408,6 +358,7 @@
     setIfPresent("page-five-heading", T.pageFiveHeading);
     setIfPresent("page-five-text", T.pageFiveText);
     setIfPresent("page-five-button", T.pageFiveButton);
+    setIfPresent("page-five-play-again", T.pageFivePlayAgainButton);
   }
 
   function updateGreetings() {
@@ -531,15 +482,12 @@
     var puzzleWrap = $("puzzle-wrap");
     var controlsWrap = $("puzzle-controls");
     var solvedWrap = $("puzzle-solved-image");
-    var peekWrap = $("puzzle-peek");
     var statusEl = $("puzzle-status");
     var solvedBox = $("puzzle-solved");
-    var peekBtn = $("peek-button");
     var shuffleBtn = $("shuffle-button");
     var nextBtn = $("puzzle-next-button");
     var confettiBox = $("confetti-box");
     var solvedImg = $("solved-img");
-    var peekImg = $("peek-img");
     if (!board) return;
 
     var cols = puzzleCols();
@@ -548,7 +496,6 @@
     var imagePath = PUZZLE.image || "assets/photos/puzzle.jpg";
     var natural = { loaded: false, width: 1000, height: 1000 };
     var selectedPos = null;
-    var peekTimer = null;
     var suppressClick = false;
     var drag = null;
 
@@ -559,11 +506,6 @@
       solvedImg.src = imagePath;
       solvedImg.alt = text("puzzleAltText", "The finished puzzle picture.");
     }
-    if (peekImg) {
-      peekImg.src = imagePath;
-      peekImg.alt = "";
-    }
-
     function setStatus(message) {
       if (statusEl) statusEl.textContent = message || "";
     }
@@ -632,11 +574,9 @@
       if (solvedWrap) solvedWrap.hidden = !solved;
       if (solvedBox) solvedBox.hidden = !solved;
       board.hidden = solved;
-      if (peekBtn) peekBtn.hidden = solved;
       if (controlsWrap) controlsWrap.hidden = solved;
       if (statusEl) statusEl.hidden = solved;
       if (puzzleWrap) puzzleWrap.classList.toggle("is-solved", solved);
-      hidePeek();
 
       if (solved) {
         setStatus("");
@@ -866,31 +806,14 @@
       event.preventDefault();
     });
 
-    /* ----- Peek, shuffle, solved ----- */
-    function hidePeek() {
-      if (peekTimer) {
-        window.clearTimeout(peekTimer);
-        peekTimer = null;
-      }
-      if (peekWrap) peekWrap.hidden = true;
-    }
-
-    if (peekBtn) {
-      peekBtn.addEventListener("click", function () {
-        if (state.puzzleSolved || !peekWrap) return;
-        peekWrap.hidden = false;
-        if (peekTimer) window.clearTimeout(peekTimer);
-        peekTimer = window.setTimeout(hidePeek, clampInt(PUZZLE.peekMs, 500, 10000, 2000));
-      });
-    }
-
+    /* ----- Shuffle and solved ----- */
     function shufflePuzzle(announce) {
-      hidePeek();
       selectedPos = null;
       state.puzzleSolved = false;
       state.puzzleOrder = shuffledOrder();
       saveState();
       renderPuzzle();
+      updateStepNavs();
       if (announce !== false) setStatus("");
     }
 
@@ -1019,6 +942,7 @@
     var reviewNote = $("quiz-review-note");
     var reviewPrevious = $("quiz-review-previous-button");
     var reviewNext = $("quiz-review-next-button");
+    var questionNav = $("quiz-question-nav");
     var progressText = $("quiz-progress-text");
     var progressBar = $("quiz-progress-bar");
     var progressWrap = $("quiz-progress-bar-wrap");
@@ -1027,8 +951,59 @@
 
     questionEl.setAttribute("tabindex", "-1");
     var reviewIndex = 0;
+    var questionButtons = [];
+    var resultsBtn = null;
     previousBtn.textContent = reviewPrevious.textContent = text("quizPreviousButton", "Previous question");
     reviewBtn.textContent = text("quizReviewButton", "Review answers");
+
+    function updateQuestionNav() {
+      questionButtons.forEach(function (button, index) {
+        var completed = index < state.quizIndex;
+        var currentQuestion = !state.quizDone && index === state.quizIndex;
+        var active = !reviewCard.hidden ? index === reviewIndex :
+          currentQuestion;
+        button.disabled = !completed && !currentQuestion;
+        button.setAttribute("aria-label", "Question " + (index + 1) +
+          (currentQuestion ? " (current question)" : completed ? " (answered)" : " (locked)"));
+        if (active) button.setAttribute("aria-current", "step");
+        else button.removeAttribute("aria-current");
+      });
+      if (resultsBtn) {
+        resultsBtn.hidden = !state.quizDone;
+        if (state.quizDone && reviewCard.hidden) resultsBtn.setAttribute("aria-current", "step");
+        else resultsBtn.removeAttribute("aria-current");
+      }
+    }
+
+    if (questionNav) {
+      var navLabel = document.createElement("span");
+      navLabel.textContent = "Questions";
+      questionNav.appendChild(navLabel);
+      QUIZ.forEach(function (question, index) {
+        var button = document.createElement("button");
+        button.type = "button";
+        button.className = "quiz-question-btn";
+        button.textContent = String(index + 1);
+        button.addEventListener("click", function () {
+          if (index < state.quizIndex) showReview(index);
+          else if (index === state.quizIndex && !state.quizDone) {
+            if (!reviewCard.hidden) returnFromReview();
+            else questionEl.focus({ preventScroll: true });
+          }
+        });
+        questionNav.appendChild(button);
+        questionButtons.push(button);
+      });
+      resultsBtn = document.createElement("button");
+      resultsBtn.type = "button";
+      resultsBtn.className = "quiz-question-btn quiz-results-btn";
+      resultsBtn.textContent = "Results";
+      resultsBtn.hidden = true;
+      resultsBtn.addEventListener("click", function () {
+        if (state.quizDone && !reviewCard.hidden) returnFromReview();
+      });
+      questionNav.appendChild(resultsBtn);
+    }
 
     function questionProgress(index) {
       return fillTemplate(
@@ -1038,6 +1013,7 @@
     }
 
     function showReview(index) {
+      if (index < 0 || index >= state.quizIndex) return;
       var question = QUIZ[index];
       reviewIndex = index;
       reviewProgress.textContent = questionProgress(index);
@@ -1065,7 +1041,17 @@
       card.hidden = true;
       doneCard.hidden = true;
       reviewCard.hidden = false;
+      updateQuestionNav();
       reviewQuestion.focus();
+    }
+
+    function returnFromReview() {
+      reviewCard.hidden = true;
+      card.hidden = state.quizDone;
+      doneCard.hidden = !state.quizDone;
+      updateQuestionNav();
+      var returnButton = state.quizDone ? reviewBtn : previousBtn;
+      returnButton.focus();
     }
 
     previousBtn.addEventListener("click", function () { showReview(state.quizIndex - 1); });
@@ -1076,11 +1062,7 @@
         showReview(reviewIndex + 1);
         return;
       }
-      reviewCard.hidden = true;
-      card.hidden = state.quizDone;
-      doneCard.hidden = !state.quizDone;
-      var returnButton = state.quizDone ? reviewBtn : previousBtn;
-      returnButton.focus();
+      returnFromReview();
     });
 
     function acceptedAnswers(question) {
@@ -1120,6 +1102,7 @@
     function renderQuiz(focusFirst) {
       updateGreetings();
       hideFeedbackBits();
+      updateQuestionNav();
 
       if (QUIZ.length === 0 || state.quizDone) {
         card.hidden = true;
@@ -1745,6 +1728,7 @@
       if (frame !== null) window.cancelAnimationFrame(frame);
       frame = null;
       phase = "sealed";
+      diaryIsOpen = false;
       progress = 0;
       stage.classList.remove("is-extracting", "is-untying", "is-unrolling", "is-settling", "is-open", "is-rolling", "is-tying");
       stage.style.height = "";
@@ -1819,6 +1803,8 @@
         rollUp.disabled = false;
         btn.hidden = false;
         phase = "open";
+        diaryIsOpen = true;
+        unlockPage(5);
         if (heading) heading.focus({ preventScroll: true });
       }
 
@@ -1837,6 +1823,8 @@
     rollUp.addEventListener("click", function () {
       if (phase !== "open") return;
       phase = "rolling";
+      diaryIsOpen = false;
+      updateStepNavs();
       rollUp.disabled = true;
       btn.hidden = true;
       scroll.hidden = false;
@@ -1899,8 +1887,9 @@
     var video = $("page-five-video");
     var playBtn = $("page-five-play");
     var replayBtn = $("page-five-replay");
+    var playAgainBtn = $("page-five-play-again");
     var errorEl = $("page-five-video-error");
-    if (!btn || !gift || !video || !playBtn || !replayBtn) return;
+    if (!btn || !gift || !video || !playBtn || !replayBtn || !playAgainBtn) return;
 
     function resetGift() {
       video.pause();
@@ -1908,6 +1897,7 @@
       video.controls = false;
       gift.classList.remove("is-open");
       replayBtn.hidden = true;
+      playAgainBtn.hidden = true;
       playBtn.disabled = false;
       errorEl.hidden = true;
     }
@@ -1915,6 +1905,7 @@
     function playVideo(replay) {
       errorEl.hidden = true;
       replayBtn.hidden = true;
+      playAgainBtn.hidden = true;
       video.muted = false;
       video.volume = 1;
       if (replay) video.currentTime = 0;
@@ -1940,7 +1931,18 @@
 
     playBtn.addEventListener("click", function () { playVideo(false); });
     replayBtn.addEventListener("click", function () { playVideo(true); });
-    video.addEventListener("ended", function () { replayBtn.hidden = false; });
+    video.addEventListener("ended", function () {
+      replayBtn.hidden = false;
+      playAgainBtn.hidden = false;
+    });
+    playAgainBtn.addEventListener("click", function () {
+      if (!video.ended) return;
+      state = defaultState();
+      clearSavedState();
+      // A previous visit's pagehide handler must not re-save completed progress.
+      window.removeEventListener("pagehide", saveState);
+      window.location.reload();
+    });
     function updateVideoRatio() {
       if (video.videoWidth && video.videoHeight) {
         gift.style.aspectRatio = video.videoWidth + " / " + video.videoHeight;
@@ -1971,7 +1973,6 @@
   function init() {
     applyStaticTexts();
     buildStepNavs();
-    initDevNavigation();
     initLogin();
     initPuzzle();
     initQuiz();
@@ -1982,7 +1983,7 @@
     if (state.loggedIn) {
       if (state.unlocked < 1) state.unlocked = 1;
       if (state.currentPage === 0) state.currentPage = 1;
-      showPage(state.currentPage, { focus: false });
+      showPage(state.currentPage, { focus: false, restore: true });
     } else {
       showPage(0, { focus: false });
     }

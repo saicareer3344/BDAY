@@ -541,6 +541,36 @@ body[data-page="1"] .error-message {
   cursor: not-allowed;
 }
 
+/* Completed quiz questions can be revisited without unlocking future ones. */
+.quiz-question-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 18px;
+  color: var(--text);
+  font-size: .9rem;
+  font-weight: 700;
+}
+.quiz-question-btn {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 2px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+.quiz-question-btn[aria-current="step"] {
+  border-color: var(--accent-strong);
+  background: var(--accent-deep, var(--accent));
+  color: var(--on-accent);
+}
+.quiz-question-btn:disabled { opacity: .5; cursor: not-allowed; }
+
 /* ---------- Page 0: login postcard ---------- */
 .page-login {
   justify-content: center;
@@ -726,7 +756,6 @@ body[data-page="1"] .error-message {
   pointer-events: none;
 }
 
-.puzzle-peek,
 .puzzle-solved-image {
   position: absolute;
   inset: 8px;
@@ -735,7 +764,6 @@ body[data-page="1"] .error-message {
   pointer-events: none;
 }
 
-.puzzle-peek img,
 .puzzle-solved-image img {
   width: 100%;
   height: 100%;
@@ -743,8 +771,6 @@ body[data-page="1"] .error-message {
   display: block;
   pointer-events: none;
 }
-
-.puzzle-peek { z-index: 5; }
 
 .puzzle-solved-image { z-index: 4; }
 
@@ -1921,6 +1947,7 @@ body[data-page="2"] .quiz-hint { background-color: var(--surface); }
 }
 
 .page-five-replay:hover:not(:disabled) { transform: translate(-50%, calc(-50% - 1px)); }
+.page-five-play-again { display: block; margin: 16px auto 0; }
 
 @media (max-width: 560px) {
   .page-five-card { padding: 26px 14px 20px; }
@@ -1935,44 +1962,6 @@ body[data-page="2"] .quiz-hint { background-color: var(--surface); }
   .page-five-ribbon-vertical,
   .page-five-ribbon-horizontal,
   .page-five-bow { transition-duration: 0.01ms; }
-}
-
-/* ---------- Development navigation (Previous / Next fixed at the bottom) ---------- */
-/* Fixed to the bottom of the screen (outside the page sections) so the
-   Previous / Next buttons stay visible without scrolling, on every page. */
-body.dev-nav-on {
-  padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
-}
-
-.dev-nav {
-  position: fixed;
-  left: 50%;
-  transform: translateX(-50%);
-  bottom: calc(10px + env(safe-area-inset-bottom, 0px));
-  width: min(540px, calc(100% - 24px));
-  z-index: 150;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px;
-  background-color: var(--surface);
-  border: 2px dashed var(--accent);
-  border-radius: 14px;
-  box-shadow: 0 8px 20px var(--shadow);
-}
-
-.dev-nav[hidden] { display: none; }
-
-.dev-nav-btn { flex: none; }
-
-.dev-nav-current {
-  flex: 1 1 auto;
-  text-align: center;
-  font-size: 0.82rem;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-  color: var(--muted);
 }
 
 /* ---------- Small screens and short screens ---------- */
@@ -2003,8 +1992,6 @@ body.dev-nav-on {
   .envelope-desk { gap: 22px 14px; }
   .password-toggle { padding-left: 13px; padding-right: 13px; }
   .step-nav { gap: 6px; margin-bottom: 12px; }
-  .dev-nav { width: min(540px, calc(100% - 24px)); padding: 8px; gap: 6px; }
-  .dev-nav-current { display: none; }
   .page-puzzle { padding-top: max(16px, env(safe-area-inset-top)); }
   .puzzle-head { margin-bottom: 10px; }
   .puzzle-head .intro { font-size: 0.95rem; }

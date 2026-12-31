@@ -112,17 +112,12 @@
             <img id="solved-img" alt="">
           </div>
 
-          <div id="puzzle-peek" class="puzzle-peek" hidden aria-hidden="true">
-            <img id="peek-img" alt="">
-          </div>
-
           <div id="confetti-box" class="confetti-box" aria-hidden="true"></div>
         </div>
 
         <p id="puzzle-status" class="status-message" aria-live="polite"></p>
 
         <div id="puzzle-controls" class="button-row puzzle-controls">
-          <button id="peek-button" class="btn btn-secondary" type="button">Peek</button>
           <button id="shuffle-button" class="btn btn-ghost" type="button">Shuffle again</button>
         </div>
 
@@ -144,6 +139,7 @@
   <div class="diamond-deco diamond-deco-5" aria-hidden="true"></div>
   <div class="diamond-deco diamond-deco-6" aria-hidden="true"></div>
       <div class="step-nav" data-step-nav aria-label="Surprises"></div>
+      <nav id="quiz-question-nav" class="quiz-question-nav" aria-label="Quiz questions"></nav>
 
       <div class="narrow-wrap">
         <header class="page-head">
@@ -295,19 +291,12 @@
           </div>
           <p id="page-five-video-error" class="error-message" role="alert" hidden>Video couldn't play. Please try again.</p>
           <button id="page-five-button" class="btn btn-primary" type="button">Back to the first surprise</button>
+          <button id="page-five-play-again" class="btn btn-secondary page-five-play-again" type="button" hidden>Play again from the beginning</button>
         </div>
       </div>
     </section>
 
   </main>
-
-  <!-- Development navigation: fixed to the bottom of the screen while devNavigation is on in content.js. -->
-  <nav class="dev-nav" data-dev-nav aria-label="Development page navigation" hidden>
-    <button class="btn btn-ghost dev-nav-btn" type="button" data-dev-prev aria-label="Previous page (development preview)"><span aria-hidden="true">&#8592;</span> <span data-dev-prev-label>Previous</span></button>
-    <span class="dev-nav-current" data-dev-current aria-live="polite"></span>
-    <button class="btn btn-ghost dev-nav-btn" type="button" data-dev-next aria-label="Next page (development preview)"><span data-dev-next-label>Next</span> <span aria-hidden="true">&#8594;</span></button>
-  </nav>
-
 
   <noscript>
     <div class="noscript-note">This birthday surprise sequence needs JavaScript turned on. Please enable JavaScript, then refresh the page.</div>
