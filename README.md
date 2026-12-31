@@ -4,8 +4,8 @@ A small static website made as a birthday gift for a close friend. It opens
 one surprise at a time:
 
 0. **Login** — a name, plus a birthday-date password gate.
-1. **Puzzle** — a 4 × 4 jigsaw (drag, tap-two-to-swap, keyboard, and Peek).
-2. **Quiz** — five memory questions, multiple choice and typed answers.
+1. **Puzzle** — a 4 × 4 jigsaw (drag, tap-two-to-swap and keyboard).
+2. **Quiz** — memory questions, multiple choice and typed answers.
 3. **A letter for you** — open the envelope, then tap the ribbon-tied scroll
    to unroll the diary letter.
 4. **Video gift** — unwrap and play the final surprise.
@@ -67,16 +67,13 @@ hard-coded name to edit.
 puzzle: {
   image: "assets/photos/puzzle.jpg",
   columns: 4,
-  rows: 4,
-  peekMs: 2000
+  rows: 4
 },
 ```
 
 - `image` is centred and cropped to a square for the board, without
   stretching, whatever its original shape.
 - `columns` / `rows` set the grid size (4 × 4 by default).
-- `peekMs` is how long the Peek button shows the full picture (2 seconds
-  by default).
 
 To use a different photo, either replace `assets/photos/puzzle.jpg` or
 copy your photo into `assets/photos/` and update `image`.
@@ -145,28 +142,19 @@ Replace `assets/photos/puzzle.jpg` or change `puzzle.image` in
 - Progress is saved in the browser's local storage, so a refresh keeps
   her place: name, unlocked pages, puzzle arrangement and quiz position.
 - A page only opens after the page before it is finished. The step buttons
-  at the top of each page only take her to pages already unlocked, and
-  there are no page URLs to guess.
+  at the top of each page allow earlier pages and the next page only after
+  the current task is complete. On the quiz page, the top question buttons
+  let her review answered questions without unlocking unanswered ones.
 - To test from scratch, append `?reset=1` to the page address, for
   example `index.html?reset=1`. That clears the saved progress.
 - If local storage is unavailable (some private-browsing modes), progress
   is kept in memory for that visit instead, and the site keeps working.
 
-## Development navigation (Previous / Next buttons)
+## Playing again
 
-While you are building the pages one by one, a dashed bar fixed to the
-bottom of the screen has **Previous** and **Next** buttons, so they stay
-visible without scrolling. They jump straight to the neighbouring
-page for previewing, even if that page is still locked in the normal flow,
-so you can work on page 3, say, without first finishing pages 1 and 2.
-
-- Previewing a page this way does not change the saved unlock progress.
-  Completing a page with its own buttons still unlocks the next page as
-  usual, and `?reset=1` starts clean again.
-- The bars follow the `devNavigation` setting at the top of `content.js`.
-  **Set it to `false` before publishing** so visitors only ever see the
-  locked sequence. Adding `?dev=1` to the page address switches the bars
-  on for that visit, and `?dev=0` switches them off.
+After the final video ends, **Play again from the beginning** clears saved
+progress and returns to the login page. **Replay video** plays just the
+video again without restarting the sequence.
 
 ## Editing the diary letter
 
@@ -202,7 +190,7 @@ and unroll the letter.
   `DD-MM-YYYY`, and rejects other dates with a shake and a nudge.
 - Each page unlocks only after the previous one is finished.
 - The puzzle works by touch, mouse and keyboard (activate two pieces to
-  swap); Peek shows the full picture for 2 seconds.
+  swap); the completed picture appears only after it is solved.
 - Refreshing keeps the place; `?reset=1` clears it.
 - Nothing scrolls sideways at 360 px wide, and the puzzle board stays
   fully on screen.

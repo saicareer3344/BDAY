@@ -16,20 +16,10 @@ window.BDAY_CONTENT = {
   */
   password: "01012004",
 
-  /*
-    Development helper: while true, Previous and Next buttons appear
-    below every page so each page can be previewed on its own.
-    Set this to false before publishing, and visitors get the locked
-    sequence only. Adding ?dev=1 to the address switches the buttons
-    on for that visit, and ?dev=0 switches them off.
-  */
-  devNavigation: true,
-
   puzzle: {
     image: "assets/photos/puzzle.jpg",
     columns: 4,
-    rows: 4,
-    peekMs: 2000
+    rows: 4
   },
 
   texts: {
@@ -42,9 +32,6 @@ window.BDAY_CONTENT = {
       "One last gift for you"
     ],
     stepLabels: ["Puzzle", "Quiz", "Letter", "Final gift"],
-    devPreviousButton: "Previous",
-    devNextButton: "Next",
-    devCurrentTemplate: "Dev preview \u00b7 Page {current} of {total}",
 
     /* Page 0 — login */
     loginEyebrow: "A birthday surprise",
@@ -66,7 +53,6 @@ window.BDAY_CONTENT = {
     puzzleEyebrow: "Surprise one",
     puzzleHeadingTemplate: "Hi, {name} — put the picture back together",
     puzzleInstruction: "Drag a piece onto another to swap them, or tap one piece and then another.",
-    peekButton: "Peek",
     shuffleButton: "Shuffle again",
     puzzleSelectedMessage: "Piece picked. Tap another piece to swap.",
     puzzleSwappedMessage: "Swapped. Keep going.",
@@ -165,6 +151,7 @@ once Again Happiest Birthday my Dear. Lavanya💎
     pageFiveHeading: "One last gift for you",
     pageFiveText: "Press Play to unwrap your final surprise.",
     pageFiveButton: "Back to the first surprise",
+    pageFivePlayAgainButton: "Play again from the beginning",
     backButton: "Back"
   },
 

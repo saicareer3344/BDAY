@@ -160,3 +160,12 @@ All changes below set up the login page so that only the name "Lavanya" (in any 
 
 - Changed the final-gift video source in `index.html` to the new `assets/photos/Birthday_Video.mp4` file. The gift-wrap, Play, Replay, and navigation controls remain as they were.
 - Confirmed in Chrome that the new path loads video metadata successfully (25 seconds, 2560×1440) without a media error.
+
+## Locked navigation, puzzle and replay
+
+- Removed the fixed Dev preview bar, its settings, URL override and page-skipping logic. The top page buttons still allow earlier pages, but a forward button only works for the immediate next page after the current puzzle, quiz or diary letter is finished. Shuffling an unfinished puzzle does not unlock the quiz, and rolling up the letter locks forward movement again while on the diary page.
+- Added question buttons at the top of the quiz: answered questions open in read-only review, the current question remains accessible, and future questions stay locked. After the quiz is finished, the Results button returns from review to the completed quiz.
+- Removed the puzzle's Peek button, temporary picture overlay, timer, styles and editable Peek settings. Shuffle and the solved-picture display still work.
+- Added **Play again from the beginning** below the final gift, shown when the video ends. It clears saved progress and returns to login; **Replay video** still replays only the video. The new button hides again while the video is replaying or after leaving the final page.
+- Updated `README.md` for the navigation, quiz review, puzzle and replay changes. Verified in Chrome on a phone-sized viewport that a normal visit cannot jump ahead (even with `?dev=1`), answered questions can be reviewed and resumed, the diary unlocks the video only after opening, and Play again returns to a fresh login after the video ends.
+- Also verified the top page buttons can go back to a completed puzzle and then forward to the quiz without skipping the still-locked diary. Visually checked the quiz's top question buttons at 320px phone width; there is no horizontal overflow.
